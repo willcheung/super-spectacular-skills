@@ -7,7 +7,7 @@ An agent skill for pulling a video's timestamped transcript, public stats and to
 ## What you get
 
 - `SKILL.md`: the workflow your agent follows.
-- `scripts/fetch_transcript.py`: transcript fetcher for watch, youtu.be, Shorts, embed and live URLs or bare IDs. JSON or plain text, optional timestamps, ordered language fallback, honest errors.
+- `scripts/fetch_transcript.py`: transcript fetcher for watch, youtu.be, Shorts, embed and live URLs or bare IDs. JSON or plain text with a title/channel header, optional timestamps, ~30-second readable blocks (`-p 30`), honest errors.
 
 ## Setup
 
@@ -16,12 +16,12 @@ python3 -m venv ~/.venvs/youtube-transcript
 ~/.venvs/youtube-transcript/bin/pip install "youtube-transcript-api>=1,<2"
 ```
 
-Optional: `yt-dlp` and `ffmpeg` for stats, comments, thumbnails and frames.
+Optional: `yt-dlp` (kept current), `deno` and `ffmpeg` for stats, comments, thumbnails and frames.
 
 ## Try it
 
 ```sh
-~/.venvs/youtube-transcript/bin/python skills/youtube-research/scripts/fetch_transcript.py "https://youtu.be/VIDEO_ID" --text-only --timestamps
+~/.venvs/youtube-transcript/bin/python skills/youtube-research/scripts/fetch_transcript.py "https://youtu.be/VIDEO_ID" --text-only --timestamps -p 30
 ```
 
 Works with any agent that loads Agent Skills (Claude Code, Codex, Hermes and others): link or copy this folder into its skills directory.

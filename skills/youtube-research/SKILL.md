@@ -16,20 +16,22 @@ python3 -m venv ~/.venvs/youtube-transcript
 ~/.venvs/youtube-transcript/bin/pip install "youtube-transcript-api>=1,<2"
 ```
 
-Stats, comments and frames use `yt-dlp` and `ffmpeg`. Check they exist before promising them.
+Stats, comments and frames use `yt-dlp`, `ffmpeg` and `deno` (yt-dlp needs a JavaScript runtime to download YouTube video). Keep yt-dlp current; an old one gets HTTP 403 on downloads. Check all three exist before promising frames.
 
 ## 1. Transcript
 
 ```sh
 PY=~/.venvs/youtube-transcript/bin/python
-$PY scripts/fetch_transcript.py "URL_OR_ID" --text-only --timestamps   # one "m:ss text" line per segment
-$PY scripts/fetch_transcript.py "URL_OR_ID" --timestamps               # JSON: language, is_generated, segments[{text,start,duration}]
-$PY scripts/fetch_transcript.py "URL_OR_ID" -l en,es                   # language order
+$PY scripts/fetch_transcript.py "URL_OR_ID" --text-only --timestamps -p 30   # header line, then ~30 s blocks: read this
+$PY scripts/fetch_transcript.py "URL_OR_ID" --text-only --timestamps         # raw caption fragments (2-3 s each)
+$PY scripts/fetch_transcript.py "URL_OR_ID" --timestamps -p 30              # JSON: title, channel, segments[] and blocks[]
 ```
 
 `scripts/` is relative to this skill's folder. Behavior to rely on:
 
-- If none of the requested languages exists, it falls back to the video's first track (manual captions before auto-generated) and prints a `Note:` on stderr. Say which language you actually read.
+- The header line gives title, channel, ID, duration and whether captions are auto-generated. Use it for the "matches the video" check.
+- `-p 30` joins auto-caption fragments into blocks that end on a sentence near 30 seconds (60 at most). A 20-minute video reads as ~30 blocks instead of ~650 fragments. Cite the block's start time; for a precise quote time, check the raw segments.
+- English is the default. If a video has no English track, it uses the first available one and prints a `Note:` on stderr.
 - Any failure prints the library's real error as JSON on stderr (`error_type`, `error`) and exits 1. Report that error as it is. **Never write, paraphrase or reconstruct a transcript you did not fetch.**
 - An empty transcript is an error, not a silent success.
 - `is_generated: true` means auto-captions: names, numbers and jargon may be wrong. Check any decisive quote against the video before citing it.
@@ -64,7 +66,7 @@ for t in 0 2 5 10 30; do ffmpeg -v error -ss "$t" -i VIDEO_ID.mp4 -frames:v 1 "f
 
 Pull frames at the timestamps you cite, view them, and describe what is actually shown (face, text on screen, b-roll, a screenshot). Write frames and downloads to the project's scratch or media location, not into this skill. For a full visual pass on a short video, sample one frame per second or per cut.
 
-Thumbnails download without any extra setup. Downloading the video needs a current `yt-dlp` and a JavaScript runtime it supports (deno by default). An old yt-dlp, or one with no runtime, gets HTTP 403. Passing `yt-dlp -g` stream URLs straight to ffmpeg also gets 403. If the download fails, say that frames weren't checked; don't describe visuals from the transcript.
+Frames often change the finding: a spoken number can differ from the one on screen, and the title may be quoting the screen. Download the video rather than passing `yt-dlp -g` stream URLs to ffmpeg (those get HTTP 403). If the download fails, say that frames weren't checked; don't describe visuals from the transcript. Delete the downloaded video when the study is done.
 
 ## Rate limits and fallback
 

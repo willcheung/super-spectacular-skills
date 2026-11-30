@@ -3,17 +3,21 @@
 Fetch a YouTube video transcript and output it as structured JSON.
 
 Usage:
-    python fetch_transcript.py <url_or_video_id> [--language en,es] [--timestamps] [--text-only]
+    python fetch_transcript.py <url_or_video_id> [--timestamps] [--text-only] [--paragraphs 30] [--language en]
 
 Output (JSON):
     {
-        "video_id": "...",
+        "video_id": "...", "title": "...", "channel": "...",
         "language": "en", "is_generated": false, "note": null,
         "segment_count": 61, "duration": "3:31",
         "full_text": "complete transcript as plain text",
         "timestamped_text": "0:00 first line\n0:05 second line\n...",   (with --timestamps)
-        "segments": [{"text": "...", "start": 0.0, "duration": 2.5}, ...]
+        "segments": [{"text": "...", "start": 0.0, "duration": 2.5}, ...],
+        "blocks": [{"text": "...", "start": 0.0, "duration": 31.2}, ...]   (with --paragraphs)
     }
+
+--text-only --timestamps prints a header line (title | channel | id | duration | captions)
+then one "m:ss text" line per segment, or per block with --paragraphs.
 
 Errors go to stderr as JSON ({"video_id", "error_type", "error"}) with exit code 1.
 If none of --language is available, it falls back to the default track and says so on stderr.
@@ -25,6 +29,8 @@ import argparse
 import json
 import re
 import sys
+import urllib.parse
+import urllib.request
 
 
 def extract_video_id(url_or_id: str) -> str:
@@ -49,6 +55,40 @@ def format_timestamp(seconds: float) -> str:
     if h > 0:
         return f"{h}:{m:02d}:{s:02d}"
     return f"{m}:{s:02d}"
+
+
+def fetch_video_info(video_id: str) -> dict:
+    """Title and channel from YouTube's public oEmbed endpoint. Never fatal: None on failure."""
+    url = "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(
+        f"https://www.youtube.com/watch?v={video_id}", safe="")
+    try:
+        with urllib.request.urlopen(url, timeout=10) as r:
+            d = json.load(r)
+        return {"title": d.get("title"), "channel": d.get("author_name")}
+    except Exception:
+        return {"title": None, "channel": None}
+
+
+def merge_blocks(segments: list, seconds: float) -> list:
+    """Join caption fragments into readable blocks of about `seconds`, keeping each block's start.
+
+    A block closes once it reaches `seconds` and a segment ends a sentence (. ? !),
+    or unconditionally at twice that length (auto-captions often lack punctuation).
+    """
+    blocks, cur = [], None
+    for seg in segments:
+        if cur is None:
+            cur = {"text": seg["text"], "start": seg["start"], "end": seg["start"] + seg["duration"]}
+        else:
+            cur["text"] += " " + seg["text"]
+            cur["end"] = seg["start"] + seg["duration"]
+        length = cur["end"] - cur["start"]
+        if (length >= seconds and seg["text"].rstrip().endswith((".", "?", "!"))) or length >= 2 * seconds:
+            blocks.append(cur)
+            cur = None
+    if cur:
+        blocks.append(cur)
+    return [{"text": b["text"], "start": b["start"], "duration": round(b["end"] - b["start"], 2)} for b in blocks]
 
 
 def fetch_transcript(video_id: str, languages: list = None):
@@ -112,6 +152,8 @@ def main():
                         help="Include timestamped text in output")
     parser.add_argument("--text-only", action="store_true",
                         help="Output plain text instead of JSON")
+    parser.add_argument("--paragraphs", "-p", type=float, default=0, metavar="SECONDS",
+                        help="Join caption fragments into ~SECONDS-long blocks (30 reads well; 0 = raw segments)")
     args = parser.parse_args()
 
     video_id = extract_video_id(args.url)
@@ -133,27 +175,40 @@ def main():
     if meta["note"]:
         print(f"Note: {meta['note']}", file=sys.stderr)
 
+    info = fetch_video_info(video_id)
+    duration = format_timestamp(segments[-1]["start"] + segments[-1]["duration"])
     full_text = " ".join(seg["text"] for seg in segments)
+    lines = merge_blocks(segments, args.paragraphs) if args.paragraphs > 0 else segments
     timestamped = "\n".join(
-        f"{format_timestamp(seg['start'])} {seg['text']}" for seg in segments
+        f"{format_timestamp(seg['start'])} {seg['text']}" for seg in lines
     )
 
     if args.text_only:
-        print(timestamped if args.timestamps else full_text)
+        if args.timestamps:
+            captions = "auto-captions" if meta["is_generated"] else "captions"
+            print(f"# {info['title'] or '(title unavailable)'} | {info['channel'] or '?'} | "
+                  f"{video_id} | {duration} | {captions} ({meta['language']})")
+            print(timestamped)
+        else:
+            print(full_text)
         return
 
     result = {
         "video_id": video_id,
+        "title": info["title"],
+        "channel": info["channel"],
         "language": meta["language"],
         "is_generated": meta["is_generated"],
         "note": meta["note"],
         "segment_count": len(segments),
-        "duration": format_timestamp(segments[-1]["start"] + segments[-1]["duration"]) if segments else "0:00",
+        "duration": duration,
         "full_text": full_text,
     }
     if args.timestamps:
         result["timestamped_text"] = timestamped
     result["segments"] = segments
+    if args.paragraphs > 0:
+        result["blocks"] = lines
 
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
