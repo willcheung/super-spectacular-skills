@@ -10,6 +10,7 @@ A collection of portable [Agent Skills](https://agentskills.io) for writing, vid
 | [no-ai-slop-writing](skills/no-ai-slop-writing/) | Blog posts, newsletters, and video scripts (Shorts and YouTube) that sound like you, not AI. Ships with Will's (Vibe Coding Dad) voice profile |
 | [script-my-video](skills/script-my-video/) | Plan a Short or YouTube video before you film: interview, provocative-but-true hooks, sourced claims, a shoot sheet with bridge lines and punchlines, and the screens to capture |
 | [make-my-video-awesome](skills/make-my-video-awesome/) | Turn raw talking-head clips into an edited Short or YouTube video: story, jump cuts, color, zooms, captions, cards, render |
+| [youtube-research](skills/youtube-research/) | Pull a public YouTube video's timestamped transcript, stats and frames, then report where it fails or drags, with timestamps |
 | [roast-my-short](skills/roast-my-short/) | A blunt, independent review of a Short that predicts where viewers swipe away, from a reviewer that never saw the edit. Checks script hooks before filming and calibrates against your real stats |
 | [when-can-i-retire](skills/when-can-i-retire/) | See when you could retire, how much you would need from savings each month, and what might remain after college and retirement. Compare spending, taxes, inflation, and market downturns in an editable dashboard. All examples are fictional. |
 | [remember-my-research](skills/remember-my-research/) | Turn sources into reusable, evidence-backed research memory. Preserve provenance, contradictions, and honest freshness. Includes a fictional worked example. |
@@ -42,7 +43,7 @@ Linking (instead of copying) means both agents read the same files and lessons a
 
 ## Video workflow
 
-Start with `video-director` when choosing the next step, packaging, or reviewing results. It uses `script-my-video` for planning, `make-my-video-awesome` for editing, and `roast-my-short` for independent Shorts review. These specialists remain directly usable. `no-ai-slop-writing` owns voice; each creator's project keeps its private tracker and research. All stages use the existing format and creator preferences rather than importing one pacing formula for every video.
+Start with `video-director` when choosing the next step, packaging, or reviewing results. It uses `script-my-video` for planning, `make-my-video-awesome` for editing, `roast-my-short` for independent Shorts review, and `youtube-research` to read other creators' videos. These specialists remain directly usable. `no-ai-slop-writing` owns voice; each creator's project keeps its private tracker and research. All stages use the existing format and creator preferences rather than importing one pacing formula for every video.
 
 ## Add a skill
 
