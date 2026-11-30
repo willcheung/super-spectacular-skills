@@ -8,6 +8,8 @@ Record collection time and timezone, reporting window, upload age, platform, for
 
 Use available 24-hour, 48-hour and seven-day snapshots where the project calls for them. A late lifetime pull cannot recreate a missed checkpoint. Asynchronous dashboard cards may cover different windows. Resolve conflicting reports or state the uncertainty before changing the creative interpretation.
 
+A platform's AI assistant summary is a readout, not a source: record that it came from the assistant, keep any benchmark it gives without a source as rough context rather than a target, and note when the same figure differs between its replies. It is useful for cuts that are slow to pull by hand (exact early-second retention, what else the audience watches); use the platform's own reports or exports for decisive numbers.
+
 Compare similar formats, lengths, traffic sources, upload ages and audience exposure. Prefer this creator's comparable history over a niche-wide threshold. A dominant traffic source is not automatically a problem. Public competitor counts do not reveal their private CTR or retention. Hook scores and reviewer percentages are speculative; label them and compare only with the matching published version and checkpoint.
 
 ## Diagnose the viewer journey

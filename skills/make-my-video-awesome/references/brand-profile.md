@@ -2,22 +2,43 @@
 
 This profile belongs to the repository owner. Apply it only when the owner is the one asking (they identify themselves, or active instructions identify the profile as theirs). For anyone else, ask for their handle, colors, and font, or use neutral defaults; never put this handle on someone else's video.
 
+## After Hours — approved 2026-11-08
+
+Will approved After Hours for the channel identity and video artwork. This supersedes the earlier terracotta palette and its restriction on blue accents. These are stated preferences, not evidence of click-through or retention improvement.
+
 | Element | Value |
 |---|---|
 | Handle | `@vibecodingdad` |
-| End card | handle in accent color, chip "Daily AI builds + tips" |
-| Font | Inter (900 for headlines/captions, 800 for labels) |
-| Paper (card background) | `#F5F0E8` with faint ruled lines |
-| Ink (text) | `#1A1410` |
-| Accent | `#CC5500` terracotta (one dominant use per frame) |
-| Accent text on light, small/large contrast-safe | `#A84600` / `#8F3C00` |
-| Accent on footage (captions) | `#E06A1A` with a dark stroke |
-| Secondary | `#8B5E1A` / `#C8952A` amber (numbers, the 🙃 face) |
-| Wrong/verdict stamps | `#8B3A3A` |
-| Dark takeover background | `#131210` |
-| Never | pure `#000`/`#fff`, blue/green/purple accents, neon gradients |
+| Wordmark | lowercase `vibe coding dad` followed by a pale-blue block cursor |
+| Night navy | `#131D27` |
+| Muted blue | `#7397AF` |
+| Chalk | `#E7EBDF` |
+| Pale blue | `#B9DCE8` |
+| Typography | legible monospace for identity and labels; readable text for longer explanations |
+| Illustration | original 16-bit pixel art, beige computers, nighttime workbench, warm desk lamp, muted blue environment |
+| End card | wordmark, handle and a relevant next-video action |
 
-The full design system, if available locally, lives in the owner's `videos/design.md`.
+The approved concept and banner assets live in `/Users/willcheung/social media/brand/youtube/`; read its README for asset status. Font selection is pending production verification; the generated concept is a visual reference, not a font specification.
+
+For video illustrations and animations, read `/Users/willcheung/social media/brand/youtube/ANIMATION.md` for production construction, motion and delivery checks.
+
+### Channel and in-video artwork
+
+Use After Hours for the channel banner, end cards, chapter graphics, explanatory illustrations and animations. Will likened the atmosphere to Wreck-It Ralph: chunky pixels, warmth and the sense of a small world inside the computer. Create original scenes and characters. Use deliberate pixel clusters, limited colors and simple readable silhouettes.
+
+Animations can use stepped sprite motion, cursor movement, progressive diagram construction and game-like transitions when they explain the story. Build each movement around the point being made. Keep proof readable, use actual screenshots for factual product demonstrations, and label conceptual illustrations when necessary. Existing real-room footage, voice/audio preferences and full-screen proof guidance below remain applicable.
+
+### Thumbnails
+
+Choose the composition, colors, typography, imagery and degree of stylization for the individual video's promise and discovery surface. The thumbnail may depart from the After Hours palette and pixel style. Branding is optional and small when used; prioritize an honest compelling hook, readability and the viewer's reason to click. Use Will's real expressions and actual project evidence where relevant. Evaluate thumbnails individually and test hypotheses before claiming a performance benefit.
+
+### Final approved UI treatment — 2026-11-08
+
+Read `/Users/willcheung/social media/brand/youtube/STYLE.md` (also versioned in `vibe-coding-dad/docs/brand/STYLE.md`). Will approved simple 3px-rounded rectangular buttons and cards, with chunky offsets softened by 1px blur. Navy shadows use `rgb(19 29 39 / 45%)`; header-button shadows on navy use `rgb(115 151 175 / 50%)`. Button offsets are 4px/4px, increasing to 6px/6px on hover; project cards use 5px/6px, increasing to 7px/8px. Do not restore opaque shadows, pixel-cut button corners or the exaggerated press effect. Apply this treatment to UI-style video overlays and panels; keep illustrated pixel sprites crisp. Navy header and hero sit above light website content sections. This final approval supersedes earlier styling experiments.
+
+### Website
+
+Preserve every word of current website copy, as well as its structure, section order, layout, content hierarchy, navigation, responsive behavior and working interactions. Apply After Hours through styling and appropriate artwork within that structure. The concept board's alternative homepage layout is illustrative and is not the approved website implementation.
 
 The owner's private tracker (retention benchmarks, results log, roast-my-short predictions) is named in their workspace instructions (AGENTS.md). Pass it to `roast-my-short` as `--tracker`.
 
@@ -42,3 +63,5 @@ The owner's private tracker (retention benchmarks, results log, roast-my-short p
 - 2026-10-26 — Thumbnails: his face should show the cover's emotion, and a real frame wins. He rejected AI-edited expressions of his own photo (worried, stunned, deadpan, smirk and others) and picked a real mid-sentence frame with a genuinely worried brow. Search the footage for the real expression first, sampling densely around the emotional lines.
 - 2026-10-26 — His credential is "20 years in tech", not "in software": titles, descriptions, cover text and intros. It speaks to everyone in tech, not only engineers.
 - 2026-11-05 — Lower thirds show the credential ("20 years in tech"), not his name. — He asked to drop "Will Cheung" from the on-screen label; the channel and voice already say who he is.
+
+- 2026-11-08 — Approved After Hours for YouTube identity and in-video artwork/animation, with thumbnail freedom and preservation of the existing website structure and layout. See the current guidance above.

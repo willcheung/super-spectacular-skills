@@ -118,11 +118,16 @@ The user reviews and gives notes, often with timestamps. Apply them. For any not
 ### 9. Render and verify
 
 ```bash
+mkdir -p "$PROJECT_DRIVE/tmp" && export TMPDIR="$PROJECT_DRIVE/tmp/" && df -h "$PROJECT_DRIVE"
 npm run render -- --output renders/NAME.mp4
 python3 scripts/verify.py renders/NAME.mp4
 ```
 
-Render only after the user approves the preview. Then check the verify output: bt709 tags (an HDR tag means players will wash it out), zero frozen spans, sensible luma levels. Look at the contact sheet before saying it's done.
+The renderer caches frames in the system temp folder (roughly 9 GB for 10 minutes of 1080p), so point `TMPDIR` at the drive that holds the project and check its free space first; a full system disk fails the render partway through.
+
+Render only after the user approves the preview. Then check the verify output: bt709 tags (an HDR tag means players will wash it out), zero frozen spans on camera (still spans on boards, cards and full-screen screenshots are expected), sensible luma levels. Look at the contact sheet before saying it's done.
+
+**Caption file for upload (long-form):** transcribe the final render, then group cues by sentence: keep a short sentence tail with its sentence, split long cues at commas, and keep each cue to two readable lines. Fix names and jargon against a list taken from the plan and on-screen text, and check every doubtful word against the audio.
 
 Make a 720p copy for phones, chat and email (a few MB instead of tens) in `renders/share/`. For long-form, use `scale=-2:720`.
 

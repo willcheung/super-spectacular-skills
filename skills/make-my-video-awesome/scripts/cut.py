@@ -162,7 +162,8 @@ def main(cfg_path, audio_only=False):
         path = find_clip(raw, clip)
         rms = cache.setdefault(path, rms_frames(path))
         exact = cfg.get("exact_start", [])
-        start, end = (start if label in exact else snap(rms, start)), snap(rms, end)
+        exact_end = cfg.get("exact_end", [])   # keep an out-point as written when the next word runs straight on
+        start, end = (start if label in exact else snap(rms, start)), (end if label in exact_end else snap(rms, end))
         rs = keep_ranges(rms, start, end, max_gap, keep_gap)
         dur = sum(b - a for a, b in rs)
         timeline.append({"label": label, "clip": clip, "src": [start, end],
@@ -176,11 +177,15 @@ def main(cfg_path, audio_only=False):
     grade = cfg.get("clip_grade", {})
     chains = {(p, fx): color_chain(p, w, h, warmth, fx) + (f",{grade[p.stem]}" if p.stem in grade else "")
               for p, _, _, fx in pieces}
+    # Hum notches and the low cut run on each source before trimming, so the filters are settled at every splice
+    # (filtering after the concat made each notch ring for ~100 ms at the head of every cut).
+    # "dehum": [90, 180] notches a steady room hum (HVAC, fridge) that otherwise plays alone at the head of every jump cut.
+    notch = "".join(f"bandreject=f={hz}:width_type=h:w=8," for hz in cfg.get("dehum", [])) + "highpass=f=80,"
     f = []
     for n, (p, a, b, fx) in enumerate(pieces):
         i, d = idx[p], b - a
         f.append(f"[{i}:v]trim={a}:{b},setpts=PTS-STARTPTS,{chains[p, fx]},fps={fps},setsar=1[v{n}]")
-        f.append(f"[{i}:a]atrim={a}:{b},asetpts=PTS-STARTPTS,"
+        f.append(f"[{i}:a]{notch}atrim={a}:{b},asetpts=PTS-STARTPTS,"
                  f"afade=t=in:d=0.012,afade=t=out:st={max(0, d - 0.012):.3f}:d=0.012[a{n}]")
     inputs = []
     for p in clips:
@@ -189,7 +194,7 @@ def main(cfg_path, audio_only=False):
     # quiet room tone at the head of every jump cut by ~30 dB, which played as a low hum/buzz before each cut.
     afs = [x for x in f if x.startswith("[") and ":a]" in x.split("]")[0] + "]"]
     acat = "".join(f"[a{n}]" for n in range(len(pieces))) + f"concat=n={len(pieces)}:v=0:a=1[ac]"
-    pre = f"[ac]{voice}highpass=f=80"
+    pre = f"[ac]{voice}anull"
     def lufs(chain):
         err = subprocess.run(["ffmpeg", "-v", "info", "-nostats", *inputs, "-filter_complex",
                               ";".join(afs + [acat, chain + ",ebur128=framelog=quiet[am]"]), "-map", "[am]", "-f", "null", "-"],
@@ -203,7 +208,7 @@ def main(cfg_path, audio_only=False):
             ns = [n for n, (pp, _, _, _) in enumerate(pieces) if pp == c]
             if sum(pieces[n][2] - pieces[n][1] for n in ns) < 1.5:
                 continue
-            sub = [afs[n] for n in ns] + ["".join(f"[a{n}]" for n in ns) + f"concat=n={len(ns)}:v=0:a=1,highpass=f=80,ebur128=framelog=quiet[am]"]
+            sub = [afs[n] for n in ns] + ["".join(f"[a{n}]" for n in ns) + f"concat=n={len(ns)}:v=0:a=1,ebur128=framelog=quiet[am]"]
             err = subprocess.run(["ffmpeg", "-v", "info", "-nostats", *inputs, "-filter_complex", ";".join(sub), "-map", "[am]", "-f", "null", "-"],
                                  capture_output=True, text=True).stderr
             li = [l for l in err.splitlines() if l.strip().startswith("I:")]
@@ -233,7 +238,7 @@ def main(cfg_path, audio_only=False):
                 "-colorspace", "bt709", "-color_range", "tv",
                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out / "cut.mp4")]
         subprocess.run(cmd, check=True)
-    print(f"audio: static gain {gain:+.1f} dB to -14 LUFS, 80 Hz high-pass, limiter")
+    print(f"audio: static gain {gain:+.1f} dB to -14 LUFS, 80 Hz high-pass" + (f", hum notches {cfg['dehum']}" if cfg.get("dehum") else "") + ", limiter")
 
     cut_points, acc = [], 0.0
     for _, a, b, _ in pieces:
