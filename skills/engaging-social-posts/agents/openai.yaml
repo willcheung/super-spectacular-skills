@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engaging Social Posts"
+  short_description: "Draft, score, and iterate Threads and X posts"
+  default_prompt: "Use $engaging-social-posts to draft Threads and X posts from this material. Score each draft, tag one hypothesis, and wait for approval before scheduling."

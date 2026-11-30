@@ -14,6 +14,7 @@ A collection of portable [Agent Skills](https://agentskills.io) for writing, vid
 | [when-can-i-retire](skills/when-can-i-retire/) | See when you could retire, how much you would need from savings each month, and what might remain after college and retirement. Compare spending, taxes, inflation, and market downturns in an editable dashboard. All examples are fictional. |
 | [remember-my-research](skills/remember-my-research/) | Turn sources into reusable, evidence-backed research memory. Preserve provenance, contradictions, and honest freshness. Includes a fictional worked example. |
 | [stock-thesis-to-ink](skills/stock-thesis-to-ink/) | Turn stock research into a readable, source-backed newsletter with a countercase and evidence appendix. |
+| [engaging-social-posts](skills/engaging-social-posts/) | Draft, score, and iterate short Threads and X posts from a build, essay, or video. One receipt, a spoken hook, a test-then-repost loop, and drafts only until you approve them. |
 
 ## Install
 
