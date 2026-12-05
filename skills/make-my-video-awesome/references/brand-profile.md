@@ -65,3 +65,6 @@ The owner's private tracker (retention benchmarks, results log, roast-my-short p
 - 2026-11-05 — Lower thirds show the credential ("20 years in tech"), not his name. — He asked to drop "Will Cheung" from the on-screen label; the channel and voice already say who he is.
 
 - 2026-11-08 — Approved After Hours for YouTube identity and in-video artwork/animation, with thumbnail freedom and preservation of the existing website structure and layout. See the current guidance above.
+- 2026-12-02: Vertical (9:16) fills the frame, with no letterbox bars above and below a 16:9 strip; "if you need to zoom in my face then so be it." Wide cards from a long-form are rebuilt natively for portrait from the real text and screenshots. His face stays on screen under them (a split) where footage exists.
+- 2026-12-04: Shorts and clips play at 1.1× speed by default (both 9:16 and 16:9 clips; not long-form). Apply it to the approved render (MVA step 9). He plans to post each clip on every platform and space the posts out.
+- 2026-12-05: Shorts speed raised to 1.2× (he heard 1.1× and 1.2× side by side; "1.2x is great"). Clips cut from long-form: speed the whole approved render. Animated Shorts with his cloned voice: the voice is sped to 1.2× before the build, so the render needs no speed-up. Long-form stays 1×.

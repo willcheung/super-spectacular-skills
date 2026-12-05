@@ -11,10 +11,12 @@ A collection of portable [Agent Skills](https://agentskills.io) for writing, vid
 | [script-my-video](skills/script-my-video/) | Plan a Short or YouTube video before you film: interview, provocative-but-true hooks, sourced claims, a shoot sheet with bridge lines and punchlines, and the screens to capture |
 | [make-my-video-awesome](skills/make-my-video-awesome/) | Turn raw talking-head clips into an edited Short or YouTube video: story, jump cuts, color, zooms, captions, cards, render |
 | [youtube-research](skills/youtube-research/) | Pull a public YouTube video's timestamped transcript, stats and frames, then report where it fails or drags, with timestamps |
+| [clip-my-video](skills/clip-my-video/) | Turn a long video into ranked, captioned clips (9:16 or 16:9) with the creator's own words, then write a clip pack a person or posting bot can publish from |
 | [roast-my-short](skills/roast-my-short/) | A blunt, independent review of a Short that predicts where viewers swipe away, from a reviewer that never saw the edit. Checks script hooks before filming and calibrates against your real stats |
 | [when-can-i-retire](skills/when-can-i-retire/) | See when you could retire, how much you would need from savings each month, and what might remain after college and retirement. Compare spending, taxes, inflation, and market downturns in an editable dashboard. All examples are fictional. |
 | [remember-my-research](skills/remember-my-research/) | Turn sources into reusable, evidence-backed research memory. Preserve provenance, contradictions, and honest freshness. Includes a fictional worked example. |
 | [stock-thesis-to-ink](skills/stock-thesis-to-ink/) | Turn stock research into a readable, source-backed newsletter with a countercase and evidence appendix. |
+| [awesome-animated-shorts](skills/awesome-animated-shorts/) | Make code-animated explainer Shorts that hold attention: topic gate, ranked hooks, five proven story arcs, a 1-3 second visual-change cadence, a voiceover check (long-chunk synthesis, transcript diff, playback speed), and an engagement check that separates real comments from keyword-funnel farming. Ships with the After Hours brand mapping |
 | [engaging-social-posts](skills/engaging-social-posts/) | Draft, score, and iterate Threads, X, and Substack Notes from a build, essay, or video, in the writer's real voice. Mix text with screenshots and clips, run a test-then-repost loop, and follow the Buffer scheduling notes for approved drafts. Ships with Will's X voice profile. |
 
 ## Install

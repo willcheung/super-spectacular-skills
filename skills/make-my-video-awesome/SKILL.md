@@ -127,6 +127,16 @@ The renderer caches frames in the system temp folder (roughly 9 GB for 10 minute
 
 Render only after the user approves the preview. Then check the verify output: bt709 tags (an HDR tag means players will wash it out), zero frozen spans on camera (still spans on boards, cards and full-screen screenshots are expected), sensible luma levels. Look at the contact sheet before saying it's done.
 
+**Playback speed (Shorts).** If the creator's profile sets a speed for Shorts (the owner's is 1.2×), apply it to the approved render before verifying. Speed up the whole render rather than the cut, so the captions, cards and moves stay in sync. `atempo` keeps the voice's pitch. Keep the 1× render next to it (set `S` to the profile's speed):
+
+```bash
+S=1.2; ffmpeg -i renders/NAME.mp4 -filter_complex "[0:v]setpts=PTS/$S[v];[0:a]atempo=$S[a]" -map "[v]" -map "[a]" -r 30 -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -movflags +faststart renders/NAME-${S}x.mp4
+```
+
+An animated Short with a synthesized voiceover can take the speed in the voice instead: speed the voice file before timing the build, so nothing needs speeding afterwards. Don't apply it twice.
+
+Long-form stays at 1×. Source timestamps in any hand-off are 1× times.
+
 **Caption file for upload (long-form):** transcribe the final render, then group cues by sentence: keep a short sentence tail with its sentence, split long cues at commas, and keep each cue to two readable lines. Fix names and jargon against a list taken from the plan and on-screen text, and check every doubtful word against the audio.
 
 Make a 720p copy for phones, chat and email (a few MB instead of tens) in `renders/share/`. For long-form, use `scale=-2:720`.

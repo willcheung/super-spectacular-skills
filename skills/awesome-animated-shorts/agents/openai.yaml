@@ -1,0 +1,4 @@
+interface:
+  display_name: "Awesome Animated Shorts"
+  short_description: "Animated explainer Shorts: topic gate, hooks, arcs, cadence"
+  default_prompt: "Use $awesome-animated-shorts on this topic. Run the topic gate, pick the hook and story arc, map the animation beats with a forward-pulling device in frame 1, and show me the beat sheet before building."
