@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!--
+  Clip composition, filled by scripts/build_clip.py. Two layouts from one file:
+  - horizontal: the 16:9 cut full frame, captions at the bottom, optional hook banner for the first seconds
+  - letterbox:  1080x1920; the 16:9 cut as a strip in the middle, the hook title above it, captions below
+  The camera (punch-ins / push-ins) scales the picture inside its own box, so in letterbox only the strip moves.
+  Colours are the owner's After Hours palette; swap the :root values for another creator.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=__W__, height=__H__">
+    <title>__TITLE__</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root { --navy: #131D27; --muted: #7397AF; --chalk: #E7EBDF; --pale: #B9DCE8; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: __W__px; height: __H__px; overflow: hidden; background: var(--navy); }
+      body { font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--navy); }
+
+      #strip { position: absolute; overflow: hidden; background: #000; }
+      .horizontal #strip { left: 0; top: 0; width: 1920px; height: 1080px; }
+      .letterbox #strip { left: 0; top: 508px; width: 1080px; height: 608px;
+        box-shadow: 0 0 0 4px rgba(185,220,232,0.18); }
+      #cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      #src { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+      /* cover: hides a stretch of the source that only makes sense in the long-form (a chapter card) */
+      #cover { position: absolute; inset: 0; background: var(--navy); opacity: 0;
+        display: flex; align-items: center; justify-content: center; padding: 0 120px; }
+      #cover .headline { text-align: center; }
+      .horizontal #cover .headline { font-size: 110px; }
+
+      /* letterbox title */
+      #title .headline { position: absolute; left: 0; right: 0; bottom: 0; }
+      #title { position: absolute; left: 120px; right: 190px; top: 290px; height: 200px;
+        display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; }
+      .chip { align-self: flex-start; padding: 10px 20px; border-radius: 10px;
+        font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 700; letter-spacing: 0.06em;
+        text-transform: uppercase; color: var(--navy); background: var(--pale); }
+      .headline { transform-origin: 0% 100%; font-size: 82px; font-weight: 900; line-height: 1.0; letter-spacing: -0.025em; color: var(--chalk); }
+      #mark { position: absolute; left: 0; right: 0; top: 1268px; text-align: center;
+        font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; color: var(--muted); }
+      #mark .cur { display: inline-block; width: 18px; height: 32px; margin-left: 6px; vertical-align: -5px; background: var(--pale); }
+
+      /* horizontal hook banner */
+      #banner { position: absolute; left: 0; right: 0; top: 0; height: 112px; background: var(--navy);
+        display: flex; align-items: center; justify-content: center; gap: 24px; }
+      #banner .headline { font-size: 58px; }
+
+      /* meme tag */
+      #meme { position: absolute; width: 150px; height: 150px; opacity: 0; }
+      .horizontal #meme { right: 120px; top: 640px; }
+      .letterbox #meme { right: 230px; top: 1000px; }
+      #meme svg { width: 100%; height: 100%; }
+
+      /* captions */
+      #captions { position: absolute; z-index: 30; }
+      .horizontal #captions { left: 160px; right: 160px; top: 880px; height: 130px; }
+      .letterbox #captions { left: 120px; right: 200px; top: 1134px; height: 100px; }
+      .cap { position: absolute; inset: 0; opacity: 0;
+        display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 4px 20px; }
+      .w { font-weight: 900; letter-spacing: -0.02em; line-height: 1.04; text-transform: uppercase;
+        color: var(--chalk); opacity: 0; display: none;
+        -webkit-text-stroke: 12px var(--navy); paint-order: stroke fill;
+        text-shadow: 0 8px 26px rgba(19,29,39,0.55); }
+      .horizontal .w { font-size: 74px; }
+      .letterbox .w { font-size: 66px; }
+      .w.key { color: var(--pale); }
+    </style>
+  </head>
+  <body>
+    <div id="root" class="__LAYOUT__" data-composition-id="main" data-start="0" data-width="__W__" data-height="__H__" data-duration="__D__">
+      <div id="strip" data-layout-allow-overflow="">
+        <div id="cam">
+          <video id="src" class="clip" src="assets/cut.mp4" playsinline data-has-audio="true" data-start="0" data-duration="__D__" data-track-index="0" data-volume="1"></video>
+        </div>
+        <div id="cover"><div class="headline">__HOOK__</div></div>
+      </div>
+
+      <!-- letterbox only -->
+      <div id="title" __HIDE_LB__>
+        __TITLES__
+      </div>
+      <!-- no wordmark: below the captions the platforms draw their own UI, and the handle shows there anyway -->
+
+      <!-- horizontal only -->
+      <div id="banner" __HIDE_BANNER__><span class="chip">__CHIP__</span><span class="headline">__BANNER__</span></div>
+
+      <div id="meme">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#F2C94C" stroke="#131D27" stroke-width="5"/>
+          <circle cx="35" cy="40" r="6" fill="#131D27"/><circle cx="65" cy="40" r="6" fill="#131D27"/>
+          <path d="M28 60 Q50 80 72 60" fill="none" stroke="#131D27" stroke-width="6" stroke-linecap="round"/></svg>
+      </div>
+
+      <div id="captions"></div>
+    </div>
+
+    <script>
+      const D = __D__;
+      const LAYOUT = "__LAYOUT__";
+      const WORDS = __WORDS__;   // [text, start, end] on the cut timeline, caption fixes applied
+      const CAMERA = __CAMERA__; // [time, scale, "originX% originY%", seconds]; seconds <= 0.2 is a punch
+      const HIDE = __HIDE__;     // [from, to]: no captions (the source already shows the words)
+      const KEY = new RegExp("^(" + __KEY__.join("|") + ")$", "i");
+      const MEME = __MEME__;
+      const TITLES = __TITLES_DATA__; // [time, text] letterbox headers
+      const SHOTS = __SHOTS__;   // [time, "card" | "face" | "cover", faceX, lift px (default 100; 0 keeps source text at the top)]: letterbox geometry per source shot     // [time] or null: the upside-down face on a sarcastic line
+
+      const tl = gsap.timeline({ paused: true });
+
+      // shots (letterbox): cards keep the 16:9 strip; face shots fill a tall frame so the face is big;
+      // "cover" hides the source behind the hook (e.g. a long-form chapter card)
+      SHOTS.forEach(([t, kind, fx, lift = 100]) => {
+        if (LAYOUT === "letterbox") {
+          const tall = kind === "face";
+          const cover = kind === "cover";
+          tl.set("#strip", { top: cover ? 0 : 508, height: cover ? 1920 : tall ? 1000 : 608 }, t);
+          // face shots sit 100 px higher than the box so the captions land on the chest, not the chin
+          tl.set("#src", { objectPosition: tall ? `${(fx ?? 0.5) * 100}% 50%` : "50% 50%",
+                           top: tall ? -lift : 0, height: tall ? 1000 + lift : "100%" }, t);
+          tl.set("#title", { opacity: cover ? 0 : 1 }, t);
+        }
+        tl.set("#cover", { opacity: kind === "cover" ? 1 : 0 }, t);
+      });
+
+      // camera
+      let cur = 1;
+      CAMERA.forEach(([t, s, origin, dur]) => {
+        tl.set("#cam", { transformOrigin: origin }, t);
+        tl.fromTo("#cam", { scale: cur }, { scale: s, duration: dur, ease: dur <= 0.2 ? "power3.out" : "power2.inOut", immediateRender: false }, t);
+        cur = s;
+      });
+
+      // letterbox title
+      if (LAYOUT === "letterbox") {
+        // frame 0 is the thumbnail: the first title is already up, it only settles; later titles swap in
+        // when the source moves to a new section, so the header never contradicts the card under it
+        TITLES.forEach(([t], i) => {
+          const el = `#t${i}`;
+          if (i === 0) tl.fromTo(el, { scale: 1.06 }, { scale: 1, duration: 0.4, ease: "power3.out" }, 0);
+          else tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, t);
+          if (TITLES[i + 1]) tl.to(el, { opacity: 0, duration: 0.15 }, TITLES[i + 1][0] - 0.15);
+        });
+      }
+      // horizontal banner
+      __BANNER_JS__
+      // meme beat
+      if (MEME) {
+        tl.fromTo("#meme", { opacity: 0, scale: 0.3, rotation: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, MEME[0]);
+        tl.to("#meme", { rotation: 180, duration: 0.35, ease: "back.out(2)" }, MEME[0] + 0.35);
+        tl.to("#meme", { opacity: 0, duration: 0.2 }, MEME[0] + 1.7);
+      }
+
+      // captions: 3 words or 15 characters per group, break at punctuation or a pause
+      const groups = [];
+      let g = null;
+      WORDS.forEach(([text, s, e], i) => {
+        const prev = WORDS[i - 1];
+        const brk = !g || g.words.length >= 3 || /[.,?!]$/.test(prev[0]) || s - prev[2] > 0.35 ||
+          g.words.reduce((n, w) => n + w[0].length + 1, 0) + text.length > 15;
+        if (brk) { g = { words: [] }; groups.push(g); }
+        g.words.push([text, s, e]);
+      });
+      // a group that would be on screen under ~0.45 s (a lone "I" before a pause) joins the next one
+      for (let i = groups.length - 2; i >= 0; i--) {
+        const a = groups[i], b = groups[i + 1];
+        const chars = [...a.words, ...b.words].reduce((n, w) => n + w[0].length + 1, 0);
+        if (b.words[0][1] - a.words[0][1] < 0.45 && a.words.length + b.words.length <= 4 && chars <= 17) {
+          a.words.push(...b.words); groups.splice(i + 1, 1);
+        }
+      }
+      const capRoot = document.getElementById("captions");
+      groups.forEach((grp, i) => {
+        const start = grp.words[0][1];
+        if (HIDE.some(([a, b]) => start >= a && start < b)) return;
+        const lastEnd = grp.words[grp.words.length - 1][2];
+        const next = groups[i + 1] ? groups[i + 1].words[0][1] : D;
+        const hideStart = HIDE.map(([a]) => a).filter((a) => a > start).sort((a, b) => a - b)[0] ?? D;
+        const end = Math.min(next, lastEnd + 0.5, hideStart, D);
+        const el = document.createElement("div");
+        el.className = "cap";
+        capRoot.appendChild(el);
+        tl.set(el, { opacity: 1 }, Math.max(start, 0.1));
+        tl.set(el, { opacity: 0 }, end);
+        grp.words.forEach(([text, s]) => {
+          const clean = text.replace(/[.,!]+$/, "");
+          const span = document.createElement("span");
+          span.className = "w" + (KEY.test(clean.replace(/[?']/g, "")) ? " key" : "");
+          span.textContent = clean;
+          el.appendChild(span);
+          tl.set(span, { display: "inline-block" }, Math.max(s, 0.1));
+          tl.fromTo(span, { opacity: 0, y: 18, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "back.out(2.2)" }, Math.max(s, 0.1));
+        });
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

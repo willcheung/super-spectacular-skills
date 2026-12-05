@@ -95,8 +95,11 @@ def edit_mode(proj, mmva, out, every):
             "--no-end", "--at", ",".join(fmt_t(t) for t in ts)], cwd=proj)
         # A snapshot can come back with the overlays on black when the footage didn't load in time
         # (seen once, fine on retry). Real footage frames are ~1 MB+; overlays on black are ~50 KB.
+        # A letterboxed clip (16:9 strip in a flat 9:16 frame) compresses far smaller, so it gets a lower bar.
+        edit = proj / "edit.json"
+        floor = 40_000 if edit.exists() and json.loads(edit.read_text()).get("layout") == "letterbox" else 150_000
         sizes = sorted(f.stat().st_size for f in out.glob("frame-*.png"))
-        if sizes and sizes[len(sizes) // 2] > 150_000:
+        if sizes and sizes[len(sizes) // 2] > floor:
             break
         print("frames look empty (footage didn't load); retrying once", file=sys.stderr)
     else:

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<!--
+  Native vertical clip (1080x1920), filled by scripts/build_vertical.py.
+  The 16:9 cut plays full-bleed, cropped around the face (no letterbox bars). Wherever the source shows a
+  wide card, a native portrait card covers the frame: the same text and real screenshots, laid out for 9:16.
+  Colours are the owner's After Hours palette; swap :root for another creator.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>__TITLE__</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root { --navy: #131D27; --navy2: #1C2A37; --muted: #7397AF; --chalk: #E7EBDF; --pale: #B9DCE8; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+      body { font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--navy); }
+
+      #cam { position: absolute; inset: 0; transform-origin: 50% 35%; }
+      #face { position: absolute; inset: 0; }
+      /* clean A-roll under split cards: the face without the long-form's burned-in graphics */
+      #aroll { position: absolute; inset: 0; overflow: hidden; }
+      #aroll video { position: absolute; }  /* each window sets its own size and position */
+      #src { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: __FACE_X__% 50%; }
+
+      /* native cards: full frame, content inside the platforms' safe band (about y 300-1100, x 110-930) */
+      .card { position: absolute; inset: 0; background: var(--navy);
+        background-image: radial-gradient(ellipse 90% 60% at 50% 35%, var(--navy2) 0%, var(--navy) 70%); }
+      /* split card (the default): card on the top 1000 px, the face stays on screen below it */
+      .card.split { bottom: auto; height: 1000px; box-shadow: 0 10px 0 var(--pale), 0 30px 60px rgba(0,0,0,0.5); }
+      .card.split .inner { top: 270px; bottom: 170px; gap: 22px; }
+      .card.split .big { font-size: 76px; }
+      .card.split .mid { font-size: 56px; }
+      .card.split .sub { font-size: 40px; }
+      .card.split .bub { font-size: 36px; padding: 20px 26px; }
+      .inner { position: absolute; left: 110px; right: 150px; top: 300px; bottom: 820px;
+        display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+      .label { align-self: flex-start; padding: 10px 20px; border-radius: 10px;
+        font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.06em;
+        text-transform: uppercase; color: var(--navy); background: var(--pale); }
+      .big { font-size: 92px; font-weight: 900; line-height: 1.0; letter-spacing: -0.03em; color: var(--chalk); }
+      .mid { font-size: 64px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; color: var(--chalk); }
+      .accent { color: var(--pale); }
+      .sub { font-size: 44px; font-weight: 600; line-height: 1.2; color: rgba(231,235,223,0.72); }
+      .credit { font-family: "JetBrains Mono", monospace; font-size: 24px; color: var(--muted); }
+      .bub { max-width: 720px; padding: 24px 30px; border-radius: 30px; font-size: 44px; font-weight: 700; line-height: 1.15; }
+      .bub.me { align-self: flex-end; background: var(--pale); color: var(--navy); border-bottom-right-radius: 8px; }
+      .bub.ai { align-self: flex-start; background: var(--chalk); color: var(--navy); border-bottom-left-radius: 8px; }
+      .shot { width: 100%; border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); display: block; }
+      .tiles { position: relative; height: 760px; }
+      .tile { position: absolute; left: 0; right: 0; }
+      .tile img { width: 100%; border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,0.5); display: block; }
+      .tile .credit { margin-top: 6px; }
+      .pills { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+      .pill { padding: 26px 0; text-align: center; border: 4px solid var(--chalk); border-radius: 22px;
+        font-size: 54px; font-weight: 900; color: var(--chalk); }
+      .pill.hot { background: var(--pale); border-color: var(--pale); color: var(--navy); }
+      .chips { display: flex; gap: 18px; flex-wrap: wrap; }
+      .chips span { padding: 14px 26px; border-radius: 999px; background: var(--chalk); color: var(--navy); font-size: 40px; font-weight: 800; }
+      .stamp { align-self: center; padding: 8px 30px; border: 8px solid var(--pale); border-radius: 18px;
+        font-size: 84px; font-weight: 900; text-transform: uppercase; color: var(--pale); transform: rotate(-4deg); background: var(--navy); }
+
+      /* hook over the face: frame 0 is the thumbnail */
+      #hook { position: absolute; left: 110px; right: 150px; top: 300px; opacity: 0; }
+      #hook .big { text-shadow: 0 6px 30px rgba(19,29,39,0.8); -webkit-text-stroke: 10px var(--navy); paint-order: stroke fill; }
+
+      /* overlays on the face (meme beats) */
+      .ovl { position: absolute; inset: 0; opacity: 0; }
+      .ovl .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,29,39,0.92) 0%, rgba(19,29,39,0) 26%, rgba(19,29,39,0) 70%, rgba(19,29,39,0.6) 100%); }
+      .ovl .top { position: absolute; left: 90px; right: 150px; top: 300px; text-align: center;
+        font-size: 96px; font-weight: 900; text-transform: uppercase; color: var(--chalk);
+        -webkit-text-stroke: 14px var(--navy); paint-order: stroke fill; }
+      .ovl .bottom { position: absolute; left: 90px; right: 150px; top: 1110px; text-align: center;
+        font-size: 76px; font-weight: 900; line-height: 1.02; text-transform: uppercase; color: var(--pale);
+        -webkit-text-stroke: 12px var(--navy); paint-order: stroke fill; }
+
+      #meme { position: absolute; right: __MEME_RIGHT__px; top: __MEME_TOP__px; width: 150px; height: 150px; opacity: 0; }
+      #meme svg { width: 100%; height: 100%; }
+
+      #captions { position: absolute; z-index: 30; left: 120px; right: 200px; top: 1134px; height: 100px; }
+      .cap { position: absolute; inset: 0; opacity: 0;
+        display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 4px 20px; }
+      .w { font-size: 66px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.04; text-transform: uppercase;
+        color: var(--chalk); opacity: 0; display: none;
+        -webkit-text-stroke: 12px var(--navy); paint-order: stroke fill; text-shadow: 0 8px 26px rgba(19,29,39,0.55); }
+      .w.key { color: var(--pale); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="__D__">
+      <div id="cam">
+        <div id="face"><video id="src" class="clip" src="assets/cut.mp4" playsinline data-has-audio="true" data-start="0" data-duration="__D__" data-track-index="0" data-volume="1"></video></div>
+        __AROLL__
+        __CARDS__
+      </div>
+      __OVERLAYS__
+      <div id="hook"><div class="big">__HOOK__</div></div>
+      <div id="meme">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#F2C94C" stroke="#131D27" stroke-width="5"/>
+          <circle cx="35" cy="40" r="6" fill="#131D27"/><circle cx="65" cy="40" r="6" fill="#131D27"/>
+          <path d="M28 60 Q50 80 72 60" fill="none" stroke="#131D27" stroke-width="6" stroke-linecap="round"/></svg>
+      </div>
+      <div id="captions"></div>
+    </div>
+
+    <script>
+      const D = __D__;
+      const WORDS = __WORDS__;
+      const CAMERA = __CAMERA__;   // [time, scale, origin, seconds]
+      const HIDE = __HIDE__;
+      const KEY = new RegExp("^(" + __KEY__.join("|") + ")$", "i");
+      const MEME = __MEME__;
+      const HOOK_END = __HOOK_END__;
+      const REVEALS = __REVEALS__; // [selector, time, kind]
+      const OVERLAYS = __OVERLAY_TIMES__; // [selector, start, end]
+      const SPLITS = __SPLITS__;  // [start, end]: face slides under the card, captions sit on the seam
+      const FACE_DROP = __FACE_DROP__, CAP_LIFT = -264;  // captions move onto the card's bottom strip
+
+      const tl = gsap.timeline({ paused: true });
+
+      // hook: on screen at frame 0, leaves when its line is done
+      if (HOOK_END > 0) {
+        tl.fromTo("#hook", { opacity: 1, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }, 0);
+        tl.to("#hook", { opacity: 0, duration: 0.2 }, HOOK_END);
+      }
+
+      // reveals inside cards
+      const KIND = {
+        up: [{ opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.6)" }],
+        pop: [{ opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)" }],
+        drop: [{ opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out" }],
+        dim: [{ opacity: 1 }, { opacity: 0.15, duration: 0.4 }],
+      };
+      REVEALS.forEach(([sel, t, kind]) => {
+        if (kind === "hot") { tl.set(sel, { backgroundColor: "#B9DCE8", borderColor: "#B9DCE8", color: "#131D27" }, t); return; }
+        const [from, to] = KIND[kind] || KIND.up;
+        tl.fromTo(sel, from, { ...to, immediateRender: false }, t);
+        if (kind !== "dim") tl.set(sel, from, 0);
+      });
+      OVERLAYS.forEach(([sel, a, b]) => {
+        tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.15 }, a);
+        tl.fromTo(sel + " .top", { scale: 1.6 }, { scale: 1, duration: 0.18, ease: "power4.out", immediateRender: false }, a);
+        tl.to(sel, { opacity: 0, duration: 0.15 }, b - 0.15);
+      });
+
+      SPLITS.forEach(([a, b]) => {
+        tl.set("#face", { y: FACE_DROP }, a); tl.set("#captions", { y: CAP_LIFT }, a);
+        tl.set("#face", { y: 0 }, b); tl.set("#captions", { y: 0 }, b);
+      });
+
+      // camera
+      let cur = 1;
+      CAMERA.forEach(([t, s, origin, dur]) => {
+        tl.set("#cam", { transformOrigin: origin }, t);
+        tl.fromTo("#cam", { scale: cur }, { scale: s, duration: dur, ease: dur <= 0.2 ? "power3.out" : "power2.inOut", immediateRender: false }, t);
+        cur = s;
+      });
+
+      if (MEME) {
+        tl.fromTo("#meme", { opacity: 0, scale: 0.3, rotation: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, MEME[0]);
+        tl.to("#meme", { rotation: 180, duration: 0.35, ease: "back.out(2)" }, MEME[0] + 0.35);
+      }
+
+      // captions
+      const groups = [];
+      let g = null;
+      WORDS.forEach(([text, s, e], i) => {
+        const prev = WORDS[i - 1];
+        const brk = !g || g.words.length >= 3 || /[.,?!]$/.test(prev[0]) || s - prev[2] > 0.35 ||
+          g.words.reduce((n, w) => n + w[0].length + 1, 0) + text.length > 15;
+        if (brk) { g = { words: [] }; groups.push(g); }
+        g.words.push([text, s, e]);
+      });
+      for (let i = groups.length - 2; i >= 0; i--) {
+        const a = groups[i], b = groups[i + 1];
+        const chars = [...a.words, ...b.words].reduce((n, w) => n + w[0].length + 1, 0);
+        if (b.words[0][1] - a.words[0][1] < 0.45 && a.words.length + b.words.length <= 4 && chars <= 17) {
+          a.words.push(...b.words); groups.splice(i + 1, 1);
+        }
+      }
+      const capRoot = document.getElementById("captions");
+      groups.forEach((grp, i) => {
+        const start = grp.words[0][1];
+        if (HIDE.some(([a, b]) => start >= a && start < b)) return;
+        const lastEnd = grp.words[grp.words.length - 1][2];
+        const next = groups[i + 1] ? groups[i + 1].words[0][1] : D;
+        const hideStart = HIDE.map(([a]) => a).filter((a) => a > start).sort((a, b) => a - b)[0] ?? D;
+        const end = Math.min(next, lastEnd + 0.5, hideStart, D);
+        const el = document.createElement("div");
+        el.className = "cap";
+        capRoot.appendChild(el);
+        tl.set(el, { opacity: 1 }, Math.max(start, 0.1));
+        tl.set(el, { opacity: 0 }, end);
+        grp.words.forEach(([text, s]) => {
+          const clean = text.replace(/[.,!]+$/, "");
+          const span = document.createElement("span");
+          span.className = "w" + (KEY.test(clean.replace(/[?']/g, "")) ? " key" : "");
+          span.textContent = clean;
+          el.appendChild(span);
+          tl.set(span, { display: "inline-block" }, Math.max(s, 0.1));
+          tl.fromTo(span, { opacity: 0, y: 18, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "back.out(2.2)" }, Math.max(s, 0.1));
+        });
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

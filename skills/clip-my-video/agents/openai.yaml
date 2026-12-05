@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clip My Video"
+  short_description: "Long-form video to ranked, captioned Shorts and a postable clip pack"
+  default_prompt: "Use $clip-my-video to find the best moments in this long video, show me a ranked list, then cut the ones I pick into vertical or horizontal clips with captions and write a clip pack for posting."
