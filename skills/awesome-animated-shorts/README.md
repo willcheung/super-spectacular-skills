@@ -35,4 +35,4 @@ Gate this topic for an animated short: [topic]. Which hook and arc, or kill it?
 | `references/formula-evidence.md` | The teardown evidence behind the rules, including corrected viral claims |
 | `references/after-hours-animation-style.md` | The mechanics mapped onto the channel's After Hours brand |
 
-Pairs with [script-my-video](../script-my-video/) for shoot planning, [no-ai-slop-writing](../no-ai-slop-writing/) for voice, and [roast-my-short](../roast-my-short/) for an independent pre-publish review.
+Pairs with [no-ai-slop-writing](../no-ai-slop-writing/) for voice and [roast-my-short](../roast-my-short/) for independent review of the animated preview.

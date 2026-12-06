@@ -4,7 +4,7 @@ One entry point for choosing a video, coordinating its existing specialists, pre
 
 Examples: “What should I film next?”, “Package this finished video”, “Review this long-form outline”, or “What should change after these results?”
 
-Requires the sibling `script-my-video`, `make-my-video-awesome`, `roast-my-short` and `no-ai-slop-writing` skills for their respective tasks. Uses the creator's project instructions, tracker and profiles. No API key, collector or scheduler is installed. Editing still uses the existing HyperFrames/FFmpeg workflow and its preview approvals.
+The [routing table](SKILL.md#choose-the-stage) points to the sibling skill to load for each task, including animated explainers and clips from finished videos. Uses the creator's project instructions, tracker and profiles. No API key, collector or scheduler is installed. Editing still uses the existing HyperFrames/FFmpeg workflow and its preview approvals.
 
 ## Design references reviewed
 

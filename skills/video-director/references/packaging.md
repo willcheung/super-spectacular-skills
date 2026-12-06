@@ -30,6 +30,6 @@ Keep tags and hashtags proportional to their role; do not turn packaging into a 
 
 ## Reuse without retelling everything
 
-For a Short from long-form, choose a self-contained result, story or practical moment with its own payoff, hook and real proof. Check for a story already published. Write a new hook for a pickup through the scripting skill, or select an existing spoken line for an edit; never substitute newly written speech for footage.
+For Shorts made from a finished long-form video, use [clip-my-video](../../clip-my-video/SKILL.md) to select and cut self-contained excerpts. For newly filmed pickups, use [script-my-video](../../script-my-video/SKILL.md). Use the packaging method here for the resulting title, cover and upload copy.
 
-For a blog or social excerpt, reuse the source facts and adapt the shape to that audience through the writing skill. Prepare only the channels the creator actually uses or requested. A publishing cadence, new channel or scheduled job needs its own decision.
+For a blog excerpt, adapt the source material through [no-ai-slop-writing](../../no-ai-slop-writing/SKILL.md). For standalone posts on Threads, X or Substack Notes, use [engaging-social-posts](../../engaging-social-posts/SKILL.md). Prepare only the channels the creator actually uses or requested. A publishing cadence, new channel or scheduled job needs its own decision.

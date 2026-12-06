@@ -1,6 +1,6 @@
 ---
 name: make-my-video-awesome
-description: Edit raw talking-head footage (phone or camera clips of someone speaking to camera) into a finished, scroll-stopping video — YouTube Shorts, TikTok, Reels, or long-form YouTube. Picks the best takes from the transcript, removes mistakes and dead air with tight jump cuts, fixes iPhone HDR color, then adds punch-in zooms, word-by-word captions, kinetic cards, screenshot takeovers, and meme beats with HyperFrames, and renders an MP4. Use this whenever the user points at a folder of raw clips, says "edit this", "cut this into a short", "make this a YouTube video", gives timestamped notes on an edit ("at 0:19 the stamp covers my face"), or wants their video editing style applied, even if they never say "skill" or "HyperFrames".
+description: Edit raw talking-head takes into a Short or long-form video, or revise an existing talking-head edit. Handles take selection, cutting, iPhone HDR color, captions, screenshots, overlays, preview and verified render. Use clip-my-video for excerpts from finished long-form video.
 ---
 
 # Video Edit
@@ -127,10 +127,10 @@ The renderer caches frames in the system temp folder (roughly 9 GB for 10 minute
 
 Render only after the user approves the preview. Then check the verify output: bt709 tags (an HDR tag means players will wash it out), zero frozen spans on camera (still spans on boards, cards and full-screen screenshots are expected), sensible luma levels. Look at the contact sheet before saying it's done.
 
-**Playback speed (Shorts).** If the creator's profile sets a speed for Shorts (the owner's is 1.2×), apply it to the approved render before verifying. Speed up the whole render rather than the cut, so the captions, cards and moves stay in sync. `atempo` keeps the voice's pitch. Keep the 1× render next to it (set `S` to the profile's speed):
+**Playback speed (Shorts).** If the creator's profile sets a speed for Shorts, apply it to the approved render before verifying. Speed up the whole render rather than the cut, so the captions, cards and moves stay in sync. `atempo` keeps the voice's pitch. Keep the 1× render next to it. Set `S` to the applicable profile value before running this example:
 
 ```bash
-S=1.2; ffmpeg -i renders/NAME.mp4 -filter_complex "[0:v]setpts=PTS/$S[v];[0:a]atempo=$S[a]" -map "[v]" -map "[a]" -r 30 -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -movflags +faststart renders/NAME-${S}x.mp4
+ffmpeg -i renders/NAME.mp4 -filter_complex "[0:v]setpts=PTS/$S[v];[0:a]atempo=$S[a]" -map "[v]" -map "[a]" -r 30 -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -movflags +faststart renders/NAME-${S}x.mp4
 ```
 
 An animated Short with a synthesized voiceover can take the speed in the voice instead: speed the voice file before timing the build, so nothing needs speeding afterwards. Don't apply it twice.

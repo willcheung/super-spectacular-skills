@@ -1,6 +1,6 @@
 ---
 name: video-director
-description: Choose video topics, coordinate an existing video project, prepare title/thumbnail and upload packages, or interpret post-release results. Start from the viewer's reason to watch and the creator's own evidence. Routes scripting, footage editing and independent Shorts review to the existing specialist skills; handles packaging and learning here. Use for video strategy, what to film next, packaging, channel reviews, and learning from video performance.
+description: Choose what video to make next, coordinate production across stages, prepare titles, thumbnails and upload packages, review long-form video, or interpret video and channel performance. Routes talking-head shoots, raw footage, animated explainers, clips from finished videos, and independent Shorts reviews to the corresponding specialists.
 ---
 
 # Video Director
@@ -18,11 +18,14 @@ Confirm the format and discovery surface: Short versus long-form; Shorts feed, H
 | Request | Action | Completion |
 | --- | --- | --- |
 | What should I film? | Use the selection process below | A recommendation with viewer want, payoff, own evidence, differentiation, effort and largest gap |
-| Plan, script, outline or prepare filming | Use [script-my-video](../script-my-video/SKILL.md) | Its viewer brief, sourced story, shoot sheet, capture list and format-appropriate review |
-| Edit footage or apply edit notes | Use [make-my-video-awesome](../make-my-video-awesome/SKILL.md) | Its cut, beat-plan review, preview and approved render verification |
+| Plan or script a talking-head shoot | Use [script-my-video](../script-my-video/SKILL.md) | Sourced story, shoot sheet, capture list and format-appropriate review |
+| Edit raw footage or revise a talking-head edit | Use [make-my-video-awesome](../make-my-video-awesome/SKILL.md) | Cut, beat plan, preview and approved render verification |
+| Script, build or revise a code-animated explainer Short | Use [awesome-animated-shorts](../awesome-animated-shorts/SKILL.md) | Deliver the requested stage: hook and story arc, narration script, or animated preview and review |
+| Find or cut standalone clips from finished long-form video | Use [clip-my-video](../clip-my-video/SKILL.md) | Ranked moments, or approved cuts and a clip pack if requested |
 | Review a standalone Short or its hook | Use [roast-my-short](../roast-my-short/SKILL.md) | Independent review, with speculative predictions distinguished from measurements |
 | Review long-form before filming or delivery | Use the long-form check below | Specific story, proof and promise gaps, without Shorts benchmarks |
-| Title, thumbnail, upload copy or repurposing | Read [packaging.md](references/packaging.md) | A coherent package tied to the actual video and a useful next watch |
+| Title, thumbnail or upload copy | Read [packaging.md](references/packaging.md) | A coherent package tied to the actual video and a useful next watch |
+| Turn a video into standalone social posts | Use [engaging-social-posts](../engaging-social-posts/SKILL.md) for its supported platforms | Platform-native drafts based on the video's actual claims and receipts |
 | Analytics, channel review or what to improve | Read [results.md](references/results.md) | An evidence-based diagnosis, a primary next change and an update to the existing learning owners |
 
 Use [no-ai-slop-writing](../no-ai-slop-writing/SKILL.md) when drafting words for the creator. Its voice profile owns writing taste; the editor's brand profile owns visual and audio taste. Keep direct specialist invocations working.

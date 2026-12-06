@@ -7,7 +7,7 @@ You get drafts for approval, a 1–5 score on hook, receipt, finish, voice, trut
 ## Pairs with
 
 - [no-ai-slop-writing](../no-ai-slop-writing/) for voice, before drafting or editing
-- [script-my-video](../script-my-video/) for hook craft, and for the shoot plan if a winner becomes a Short
+- [script-my-video](../script-my-video/) or [awesome-animated-shorts](../awesome-animated-shorts/) if a winning post becomes a video
 - [roast-my-short](../roast-my-short/) only in hook-check mode when a winning post is being turned into a Short
 - [video-director](../video-director/) only when packaging a Shorts or YouTube idea from a winning post
 - [remember-my-research](../remember-my-research/) optionally, after a measurement window, to log what was tested

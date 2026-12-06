@@ -1,6 +1,6 @@
 ---
 name: clip-my-video
-description: Turn a finished long-form video (YouTube, podcast, talk, livestream) into short clips, vertical 9:16, horizontal 16:9 or both. Transcribes the whole video, finds and ranks the moments that stand alone, cuts each one with captions and a hook, verifies it, and writes a clip pack (files, source timestamps, transcript lines, titles and post copy) that a person or a posting bot can publish from. Use whenever someone says "clip this", "find the best bits", "make Shorts from my video", "cut this podcast into clips", "repurpose this YouTube video", or points at a long render or URL and wants short pieces, even if they never say "skill". For editing raw talking-head footage into a new video, use make-my-video-awesome instead.
+description: Find and rank standalone moments in a finished long-form video, podcast, talk, or livestream. Cut selected excerpts into captioned vertical or horizontal clips and deliver a pack with source timestamps, covers, titles and post copy. Use for highlights or Shorts pulled from an existing long-form project, render, or authorized upload.
 ---
 
 # Clip My Video
@@ -104,7 +104,7 @@ Show the beat plan for each clip (MVA step 5) together, in one message, and wait
 
 ### 5. Review, render and verify
 
-Run `roast-my-short` on each 9:16 clip before the creator's first watch; apply the no-brainer fixes and surface the judgment calls. After the creator approves the previews, render each clip, apply the creator's Shorts playback speed if their profile sets one (MVA step 9: the owner's is 1.1×, both shapes), run MVA's `verify.py` on the sped-up file, make the 720p share copies, and look at every contact sheet. Pull a cover frame per clip (the hook card frame is usually right) as PNG.
+Run `roast-my-short` on each 9:16 clip before the creator's first watch; apply the no-brainer fixes and surface the judgment calls. After the creator approves the previews, render each clip. Read the applicable creator profile for the current clip playback speed and which shapes it applies to. If it specifies a speed, apply it to the whole render using [the editor's render instructions](../make-my-video-awesome/SKILL.md#9-render-and-verify) and keep the original. For this repo's owner, use the latest dated playback setting in [his brand profile](../make-my-video-awesome/references/brand-profile.md#owner-preferences-from-notes-on-past-edits). Run `verify.py` on the delivery file, make the 720p share copies, and inspect every contact sheet. Pull a cover frame per clip (the hook card frame is usually right) as PNG.
 
 ### 6. Write the clip pack
 

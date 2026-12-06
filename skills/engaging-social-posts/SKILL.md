@@ -1,6 +1,6 @@
 ---
 name: engaging-social-posts
-description: Draft, score, and iterate useful, visual social posts (Threads, X, Substack Notes) in the writer's real voice that build distribution and community, and refine the rules from weekly results. Use when writing, editing, or batching social posts, planning a test-then-repost loop, or turning a build, essay, or video into short social copy. Not for filming or editing video, and not for publishing without approval.
+description: Draft, edit, score, or batch standalone posts for Threads, X, and Substack Notes. Adapt a build, essay, or video into platform-native copy with useful receipts, and run a test-then-repost loop when requested. Uses no-ai-slop-writing for the writer's voice.
 ---
 
 # Engaging social posts
@@ -15,12 +15,12 @@ Do not use it to film or edit video, to auto-publish, or to grind replies under 
 
 ## Load existing skills first
 
-Do not reinvent voice, hooks, or factual guardrails. Load or apply these when they exist (from https://github.com/willcheung/super-spectacular-skills under `skills/<name>/SKILL.md`; clone it if they are not installed):
+Use the relevant sibling guidance when available:
 
 | Skill | When |
 |---|---|
 | `no-ai-slop-writing` | Always, before drafting or editing. Read its conversational guide. Use the bundled writer voice profile only when the writer is that profile's owner or asks to "write as me." Keep one idea per post. Do not invent personal details, results, or opinions to strengthen a hook. At most one genuine question; never a rhetorical or self-answered one. |
-| `script-my-video` | For hook craft only: start on the consequence, claim, or question; no greeting or wind-up; provocative but true; opinions can be sharp, facts stay exact; open a loop the post pays off. Write for a reader, not a camera. Do not produce a shoot sheet. If a winner later becomes a Short, switch to this skill for the plan. |
+| `script-my-video` or `awesome-animated-shorts` | Use the appropriate video specialist when a winning post becomes a talking-head or animated Short. |
 | `roast-my-short` | Only when a winning post is being turned into a Short, in hook-check mode. Not for scoring text posts. |
 | `video-director` | Only when packaging a Shorts or YouTube idea that came from a winning post. |
 | `remember-my-research` | Optional, after a measurement window, to log what was tested and what the numbers actually showed, with sources and dates. |
@@ -132,7 +132,7 @@ A winner is a post that beats that account's own median engagement rate for the 
 **Repost winners, don't copy them.** For each winner, draft (for approval):
 
 1. An X version with a tighter first line, platform-native wording, and no pasted Threads tag. If several winners are ready, space them; do not dump them in one hour.
-2. A Shorts angle only if the receipt can be shown on camera; then hand off to `script-my-video`.
+2. A Shorts angle if the receipt can be shown on screen. Route to `script-my-video` for a talking-head shoot or `awesome-animated-shorts` for a narrated animation.
 3. A Substack Note idea, still in the writer's voice. Notes are a format test bed too: rotate between a link card to the writer's own post, a screenshot (own post, news article, or other source), and a short clip from the writer's long-form videos or Shorts. A Note takes a link card or media, not both. Tag each Note with its format so the weekly review can compare them.
 
 Reply substantively to real comments on the creator's own posts. Buffer found posts that received creator replies were associated with higher engagement (as much as +42% on Threads and +8% on X); that is not proof of causation. Answering people who showed up is allowed. A reply-grind on other people's posts is not.

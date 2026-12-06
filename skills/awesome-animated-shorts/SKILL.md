@@ -1,6 +1,6 @@
 ---
 name: awesome-animated-shorts
-description: Make code-animated explainer Shorts (HyperFrames or Remotion) that hold attention: topic gate, ranked hook patterns, five proven story arcs, a 1-3 second visual-change cadence with a forward-pulling device in frame 1, and an engagement-hygiene check that separates real comments from keyword-funnel farming. Includes the After Hours brand mapping (navy night-workbench pixel world) so the borrowed mechanics wear the creator's own look. Use for animated shorts, animated explainers, stick-figure or diagram shorts, "make an animated short about X", or rebuilding a viral explainer format with a new topic.
+description: Plan, script, build, or revise a code-animated explainer Short in HyperFrames or Remotion. Use for narrated diagram or character explainers, from topic and hook through voiceover, visual beats and preview. Includes the After Hours brand mapping for its owner.
 ---
 
 # Awesome Animated Shorts
@@ -69,7 +69,7 @@ Brand application: for the repo owner's channel, apply these mechanics in the **
 - Trim each chunk's leading and trailing silence, join with short pauses (0.2-0.35 s), and level loudness.
 - Transcribe the read and diff it word by word against the script. Check each mismatch by ear: it can be a real flub or the transcriber mishearing.
 - The creator hears the full read before any animation is built.
-- Apply the creator's Shorts playback speed (from their profile; the owner's is 1.2×) to the voice before timing the build, so the render needs no speed-up. Don't speed it twice.
+- If the creator has a Shorts speed in their profile, apply it to the approved voice before timing the build. Render at the composition's existing timing. For this repo's owner, use the latest dated playback setting in [his brand profile](../make-my-video-awesome/references/brand-profile.md#owner-preferences-from-notes-on-past-edits).
 - Watch memory on small machines: some local TTS models grow memory with every token on the GPU path; if a run gets killed, try the CPU.
 
 ## 6. Engagement hygiene (don't farm, don't be fooled)
@@ -86,7 +86,7 @@ Brand application: for the repo owner's channel, apply these mechanics in the **
 3. Write the hook from the ranked list; if your topic can't support patterns 1-3, pick a different topic, not a weaker hook.
 4. Voice it (see Voiceover), then build with the house pipeline (HyperFrames per the project instructions), word-timed to the approved, sped voice track.
 5. Run the delivery checks: muted watch, phone size, first frame / busiest frame / final frame, seek to arbitrary timestamps, text accuracy and contrast.
-6. Review with [roast-my-short](../roast-my-short/SKILL.md) before publishing; log the result where the creator keeps results.
+6. Review with [roast-my-short](../roast-my-short/SKILL.md) before publishing. For a HyperFrames preview with the final narration starting at time zero, pass the project directory and `--narration` with the exact audio used in the timeline. For a finished preview MP4 already permitted by the project, pass the MP4, especially for Remotion or when narration is offset, trimmed, or split on the timeline. Use the project's preview and final-render approvals and log the review in the creator's approved location.
 
 Worked mappings (the creator's own systems as topics): an "agentic graph" explainer runs arc B/C (paradox hook: many agents, one at a time, because the graph says so; ms-scale journey); an "AI analyst works overnight" piece runs arc A (each fix causes the next problem until the morning brief exists; bookend on the desk, lamp off to lamp on); a "watch my agent book a meeting, Level 1 to 5" piece runs arc D with a growing checklist HUD and the real calendar invite as the payoff frame.
 

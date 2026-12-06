@@ -15,7 +15,7 @@ It catches the usual AI-writing habits: fake insights, tidy rhetorical formulas,
 - Protects supplied names, numbers, dates, results, and limitations
 - Avoids inventing personal experiences, opinions, or endorsements
 - Flags claims the supplied material does not support
-- Supplies the voice for video scripts; the plan and shoot-sheet format live in [script-my-video](../script-my-video/)
+- Supplies the voice for [talking-head scripts](../script-my-video/) and [animated explainer narration](../awesome-animated-shorts/)
 - Shapes Substack-style build logs and takes: title, plain headings, pro tips, an honest verdict
 - Works with essays, articles, newsletters, social posts, notes, emails, and similar copy
 
@@ -100,7 +100,7 @@ Compatible agents may invoke the skill automatically when a request matches its 
 For Will, use this instruction:
 
 ```text
-Whenever I say I'm writing, drafting, or developing a post, article, newsletter, video script, or social copy, automatically use no-ai-slop-writing and load references/writer-voice-profile.md. For substantial new long-form writing, also load references/interview-led-writing.md and interview me before drafting. Treat the writer voice profile as mine unless I explicitly request another voice.
+Use no-ai-slop-writing by default for drafting, editing and voice, and load references/writer-voice-profile.md when writing as me. Use the relevant specialist for social posts, video scripts, or investment newsletters. For substantial new long-form writing in this skill, load references/interview-led-writing.md and interview me before drafting.
 ```
 
 Put the instruction in the writing project's persistent instructions when it should apply only there. Put it in the agent's global user instructions when it should apply to every writing task. The skill remains portable: other users get the general workflow or can provide their own samples rather than inheriting the bundled profile.

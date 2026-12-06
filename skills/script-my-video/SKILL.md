@@ -1,6 +1,6 @@
 ---
 name: script-my-video
-description: Plan and script a talking-head video before it's filmed — YouTube Shorts, TikTok, Reels, or long-form YouTube. Interviews the creator for their real story, numbers and receipts, writes 2–3 provocative-but-true hook variants, sources every claim, and produces a shoot sheet (numbered clips with a word-for-word hook, bridge lines, questions with talking points, written punchlines, and a word-for-word close) plus a storyboard and a shot list of screens to capture. Runs a hook check before filming. Use whenever someone wants to plan, script, outline, or storyboard a video, asks "what should I say on camera?", "write me a shoot sheet", "turn this idea into a Short", "plan the YouTube video", or "what do I film?", even if they never say "script" or "skill". Not for editing footage that already exists (that's make-my-video-awesome).
+description: Plan and script a talking-head Short or long-form video before filming. Develops the creator's story, sources claims, and produces hook variants, a shoot sheet with lines and talking points, and a capture list. Use when the creator asks what to say on camera, wants a filming outline, or needs a pickup script.
 ---
 
 # Script My Video
@@ -26,16 +26,7 @@ Depth follows what the video *does*, not its length: any claim stated as fact on
 - **Voice.** Spoken lines come from the creator's own material. Use the `no-ai-slop-writing` skill for anything written word for word. If the creator is that skill's profiled writer, load its `references/writer-voice-profile.md`, including the "How he talks on camera" and "Video scripts" sections (they set the humor level for scripts).
 - **The creator's own setup.** Look in their project instructions (`AGENTS.md`/`CLAUDE.md`) for where plans are saved, their tracker (ideas, status, results log), and their benchmarks. Use those paths; don't invent them. With no setup, save `plans/<video-name>.md` next to their notes and say where it went.
 
-## Where ideas come from
-
-When the creator asks what to make (not how to script a given idea), source ideas from the audience before brainstorming:
-
-- **Earned the right to explain:** only topics they've actually done or are a few steps ahead on. The test: could they talk 30 minutes about it with zero prep? That's also what makes the video impossible for a generic creator to copy.
-- **A swipe file:** the top posts in their niche on the platform they care most about. Note each hook and topic. Borrow the hook's *shape*, never the content, and fill it with the creator's own receipt.
-- **Unanswered comments:** read the comments under popular videos in the niche (and the creator's own) for questions nobody answered. Those are next videos.
-- **The creator's own winners:** transcribe their best-performing past videos and read them next to their comments. That shows how their hooks, timing and jokes actually work, which beats guessing at their style, and the comments become the next ideas.
-- **The viewer's words:** keep a list of problems in the exact words viewers use ("I don't have the money and I'm scared I'll look stupid"), and use those words in hooks and titles instead of the creator's jargon.
-- **Repeatable formats:** a creator who repeats a few named formats and a recurring phrase gets recognized faster than one who invents a new shape every time. Prefer an idea that fits one of their existing formats.
+For help choosing what to make, start with [video-director's topic selection](../video-director/SKILL.md#choose-a-topic).
 
 ## Workflow
 

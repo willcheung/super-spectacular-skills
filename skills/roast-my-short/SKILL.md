@@ -25,7 +25,8 @@ python3 scripts/prepare.py INPUT [--tracker PRIVATE_TRACKER.md] [--label v3]
 
 It prints the packet folder and the path of `PROMPT.md`, the exact message for the reviewer. What it does:
 
-- **edit:** `npx hyperframes snapshot DIR -o DIR/snapshots/review --describe false --at 0,1.5,3,…` up to the root composition's `data-duration`, then `transcribe.py words DIR/transcript.json` (from make-my-video-awesome) into `transcript.txt`. It stops if the transcript is older than `assets/cut.mp4`: re-run `transcribe.py cut DIR` first, since a stale transcript gives a wrong swipe map.
+- **edit:** HyperFrames snapshots and a word-timed transcript. For talking-head edits, it reads the existing cut transcript and checks that it is current. Re-run the editor's `transcribe.py cut DIR` after changing the cut.
+- **animated edit:** Run `python3 scripts/prepare.py PROJECT_DIR --narration PATH_TO_FINAL_AUDIO` when the exact timeline narration starts at time zero and plays continuously at its original file timing. The packet uses a fresh transcript of that audio and accepts small frames from flat animation. Open the contact sheet and confirm the animation loaded and the audio timing matches the frames. If the timeline offsets, trims or mixes the narration, use the permitted preview MP4 in render mode.
 - **render:** FFmpeg frames at the same interval plus contact sheets into `<name>-review/`, and a Parakeet/Whisper transcript via `npx hyperframes transcribe`.
 - **hook check:** no frames; the prompt points at the script.
 

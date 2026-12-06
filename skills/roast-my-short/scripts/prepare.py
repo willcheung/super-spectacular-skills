@@ -14,6 +14,8 @@ Options:
   --label NAME     version label, e.g. v3 (default: review)
   --every SECS     frame interval (default 1.5)
   --out DIR        packet folder (default: PROJECT/snapshots/review, or <video>-review/)
+  --narration PATH  exact narration audio starting at time zero in an animated
+                    HyperFrames project with no timeline trims or gaps
 
 Prints the packet folder and PROMPT.md. PROMPT.md goes to the temp dir, not the
 project, so private benchmarks and doc paths aren't copied onto the footage drive.
@@ -63,6 +65,15 @@ def words_txt(mmva, transcript):
     return sh([sys.executable, str(mmva / "scripts/transcribe.py"), "words", str(transcript)])
 
 
+def narration_words(narration, mmva, out):
+    with tempfile.TemporaryDirectory(prefix="transcript-", dir=out) as tmp:
+        sh(["npx", "hyperframes", "transcribe", str(narration), "-d", tmp])
+        text = words_txt(mmva, Path(tmp) / "transcript.json")
+        if not text.strip():
+            sys.exit(f"no spoken words found in {narration}; check that this is the final narration audio")
+        return text
+
+
 def benchmarks(tracker):
     if not tracker:
         return None
@@ -74,21 +85,28 @@ def benchmarks(tracker):
     return sec.strip().rstrip("-").strip()
 
 
-def edit_mode(proj, mmva, out, every):
+def edit_mode(proj, mmva, out, every, narration=None):
     html = (proj / "index.html").read_text()
     root = re.search(r"<[^>]*data-composition-id=\"[^\"]*\"[^>]*>", html)
     dur = re.search(r'data-duration="([\d.]+)"', root.group(0)) if root else None
-    duration = float(dur.group(1)) if dur else probe_duration(proj / "assets/cut.mp4")
-
-    transcript = next((p for p in (proj / "transcript.json", proj / "assets/transcript.json") if p.exists()), None)
-    if not transcript:
-        sys.exit(f"no transcript.json in {proj}; run make-my-video-awesome's transcribe.py cut {proj}")
     cut = proj / "assets/cut.mp4"
-    if cut.exists() and transcript.stat().st_mtime < cut.stat().st_mtime - 1:
-        sys.exit(f"{transcript} is older than {cut}: the cut changed since it was transcribed.\n"
-                 f"Run: python3 {mmva}/scripts/transcribe.py cut '{proj}'")
+    duration = float(dur.group(1)) if dur else probe_duration(narration or cut)
+    if narration is None:
+        transcript = next((p for p in (proj / "transcript.json", proj / "assets/transcript.json") if p.exists()), None)
+        if not transcript:
+            sys.exit(f"no transcript.json in {proj}; run make-my-video-awesome's transcribe.py cut {proj}, "
+                     "or pass --narration for a voiceover-only animation")
+        if cut.exists() and transcript.stat().st_mtime < cut.stat().st_mtime - 1:
+            sys.exit(f"{transcript} is older than {cut}: the cut changed since it was transcribed.\n"
+                     f"Run: python3 {mmva}/scripts/transcribe.py cut '{proj}'")
 
     ts = times(duration, every)
+    edit = proj / "edit.json"
+    if narration:
+        # Flat pixel-art frames can be far smaller than camera footage.
+        floor = 0
+    else:
+        floor = 40_000 if edit.exists() and json.loads(edit.read_text()).get("layout") == "letterbox" else 150_000
     for attempt in (1, 2):
         print(f"snapshotting {len(ts)} frames of {duration:.2f} s …", file=sys.stderr)
         sh(["npx", "hyperframes", "snapshot", str(proj), "-o", str(out), "--describe", "false",
@@ -96,16 +114,14 @@ def edit_mode(proj, mmva, out, every):
         # A snapshot can come back with the overlays on black when the footage didn't load in time
         # (seen once, fine on retry). Real footage frames are ~1 MB+; overlays on black are ~50 KB.
         # A letterboxed clip (16:9 strip in a flat 9:16 frame) compresses far smaller, so it gets a lower bar.
-        edit = proj / "edit.json"
-        floor = 40_000 if edit.exists() and json.loads(edit.read_text()).get("layout") == "letterbox" else 150_000
         sizes = sorted(f.stat().st_size for f in out.glob("frame-*.png"))
         if sizes and sizes[len(sizes) // 2] > floor:
             break
         print("frames look empty (footage didn't load); retrying once", file=sys.stderr)
     else:
-        sys.exit(f"snapshot frames in {out} have no footage. Open contact-sheet-1.jpg, then check the "
-                 "video loads in the Studio preview before reviewing.")
-    (out / "transcript.txt").write_text(words_txt(mmva, transcript))
+        sys.exit(f"snapshot frames in {out} look incomplete. Check the Studio preview before reviewing.")
+    text = narration_words(narration, mmva, out) if narration else words_txt(mmva, transcript)
+    (out / "transcript.txt").write_text(text)
     return duration
 
 
@@ -170,16 +186,21 @@ def main():
     ap.add_argument("--label", default="review")
     ap.add_argument("--every", type=float, default=1.5)
     ap.add_argument("--out")
+    ap.add_argument("--narration", type=Path)
     a = ap.parse_args()
 
     mmva = find_mmva()
     src = Path(a.input).expanduser().resolve()
+    narration = a.narration.expanduser().resolve() if a.narration else None
+    is_project = src.is_dir() and (src / "index.html").exists()
+    if narration and (not is_project or not narration.is_file()):
+        ap.error("--narration requires a HyperFrames project and an existing audio file")
     profile = None if (a.profile or "").lower() == "none" else \
         Path(a.profile).expanduser().resolve() if a.profile else mmva / "references/brand-profile.md"
 
-    if src.is_dir() and (src / "index.html").exists():
+    if is_project:
         mode, packet = "edit", Path(a.out).resolve() if a.out else src / "snapshots/review"
-        duration = edit_mode(src, mmva, packet, a.every)
+        duration = edit_mode(src, mmva, packet, a.every, narration)
     elif src.suffix.lower() in VIDEO_EXTS:
         mode, packet = "render", Path(a.out).resolve() if a.out else src.parent / f"{src.stem}-review"
         duration = render_mode(src, mmva, packet, a.every)

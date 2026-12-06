@@ -7,7 +7,7 @@ A collection of portable [Agent Skills](https://agentskills.io) for writing, vid
 | Skill | What it does |
 |---|---|
 | [video-director](skills/video-director/) | Choose viewer-first topics, route the existing production skills, prepare coherent upload packages, and learn from results |
-| [no-ai-slop-writing](skills/no-ai-slop-writing/) | Blog posts, newsletters, and video scripts (Shorts and YouTube) that sound like you, not AI. Ships with Will's (Vibe Coding Dad) voice profile |
+| [no-ai-slop-writing](skills/no-ai-slop-writing/) | Develop ideas and draft or edit in the writer's voice. Supplies the voice pass for specialist workflows and includes Will's (Vibe Coding Dad) profile |
 | [script-my-video](skills/script-my-video/) | Plan a Short or YouTube video before you film: interview, provocative-but-true hooks, sourced claims, a shoot sheet with bridge lines and punchlines, and the screens to capture |
 | [make-my-video-awesome](skills/make-my-video-awesome/) | Turn raw talking-head clips into an edited Short or YouTube video: story, jump cuts, color, zooms, captions, cards, render |
 | [youtube-research](skills/youtube-research/) | Pull a public YouTube video's timestamped transcript, stats and frames, then report where it fails or drags, with timestamps |
@@ -45,7 +45,9 @@ Linking (instead of copying) means both agents read the same files and lessons a
 
 ## Video workflow
 
-Start with `video-director` when choosing the next step, packaging, or reviewing results. It uses `script-my-video` for planning, `make-my-video-awesome` for editing, `roast-my-short` for independent Shorts review, and `youtube-research` to read other creators' videos. These specialists remain directly usable. `no-ai-slop-writing` owns voice; each creator's project keeps its private tracker and research. All stages use the existing format and creator preferences rather than importing one pacing formula for every video.
+Start with `video-director` for topic selection, upload packaging, or results. Use `script-my-video` to plan a talking-head shoot, `make-my-video-awesome` to edit raw footage, `awesome-animated-shorts` to make an animated explainer, and `clip-my-video` to extract clips from a finished video. Use `roast-my-short` for independent Shorts review and `youtube-research` to gather public video evidence. Each specialist can run directly.
+
+`no-ai-slop-writing` is the default for general drafting, editing, and voice. For a specialist deliverable, use it for the voice pass and take the structure and checks from the specialist. Keep private trackers and research in the creator's project.
 
 ## Add a skill
 
