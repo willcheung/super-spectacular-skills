@@ -219,7 +219,7 @@ Long posts use `note_tweet.text` where the API truncated `text`.
 
 ## Comparison with no-ai-slop-writing / bundled writer-voice-profile
 
-The bundled profile at `/workspace/research/super-spectacular-skills/skills/no-ai-slop-writing` (including `references/writer-voice-profile.md` and `references/conversational-guide.md`) was built mostly from his **blog and video**, and it is still a good anti-slop filter: no leverage/dive-in language, no fake certainty, keep receipts, keep thinking visible, don’t caricature him.
+The bundled profile in the `no-ai-slop-writing` skill (including `references/writer-voice-profile.md` and `references/conversational-guide.md`) was built mostly from his **blog and video**, and it is still a good anti-slop filter: no leverage/dive-in language, no fake certainty, keep receipts, keep thinking visible, don’t caricature him.
 
 Differences to respect when writing as his **X voice**:
 

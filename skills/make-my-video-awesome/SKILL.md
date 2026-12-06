@@ -3,7 +3,7 @@ name: make-my-video-awesome
 description: Edit raw talking-head takes into a Short or long-form video, or revise an existing talking-head edit. Handles take selection, cutting, iPhone HDR color, captions, screenshots, overlays, preview and verified render. Use clip-my-video for excerpts from finished long-form video.
 ---
 
-# Video Edit
+# Make My Video Awesome
 
 Turn raw talking-head clips into an edited video, the way a human editor would: find the story, cut the takes, then dress it. The user directs; you edit. They record and give notes; everything else is yours.
 

@@ -47,7 +47,7 @@ Copy that sounds polished but generic fails even when the takeaway is useful. Be
 
 ### Current writer: Will Cheung (built 2026-11-29 from 122 X posts, Sep 15 to Nov 27, 2026; the writer approved it)
 
-Full profile: `references/x-voice-profile.md` next to this skill (a working copy is at `/workspace/vibecodingdad/voice/x-voice-profile.md` on the shared computer). If it is missing, rebuild it from @willcheung (X user id 10168152) using the steps above.
+Full profile: `references/x-voice-profile.md` next to this skill. If it is missing, rebuild it from @willcheung (X user id 10168152) using the steps above.
 
 - **Shape:** a punchy opener, then 2 to 4 short beats separated by blank lines. Dash bullets for takeaways. No "1/" threads and no "thread 🧵".
 - **Openers:** start mid-action, mid-reaction, or on a receipt. Examples: "We're living in science fiction!", "Just tried what @AlexFinn suggested.", "I've been using Hermes super early...", "Nobody solved this problem yet?". No wind-up.

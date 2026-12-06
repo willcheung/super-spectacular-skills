@@ -18,9 +18,9 @@ Will approved After Hours for the channel identity and video artwork. This super
 | Illustration | original 16-bit pixel art, beige computers, nighttime workbench, warm desk lamp, muted blue environment |
 | End card | wordmark, handle and a relevant next-video action |
 
-The approved concept and banner assets live in `/Users/willcheung/social media/brand/youtube/`; read its README for asset status. Font selection is pending production verification; the generated concept is a visual reference, not a font specification.
+The owner's brand kit (approved concept, banners, `README.md`, `STYLE.md`, `ANIMATION.md`) lives in `docs/brand/` of the owner's private repo [willcheung/vibe-coding-dad](https://github.com/willcheung/vibe-coding-dad/tree/main/docs/brand). Use a local checkout if one exists, otherwise clone it; if you can't reach it, ask. Read the kit's README first: it holds the current approved direction and asset status, and it overrides this file where they differ. Font selection is pending production verification; the generated concept is a visual reference, not a font specification.
 
-For video illustrations and animations, read `/Users/willcheung/social media/brand/youtube/ANIMATION.md` for production construction, motion and delivery checks.
+For video illustrations and animations, read the brand kit's `ANIMATION.md` for production construction, motion and delivery checks.
 
 ### Channel and in-video artwork
 
@@ -34,7 +34,7 @@ Choose the composition, colors, typography, imagery and degree of stylization fo
 
 ### Final approved UI treatment — 2026-11-08
 
-Read `/Users/willcheung/social media/brand/youtube/STYLE.md` (also versioned in `vibe-coding-dad/docs/brand/STYLE.md`). Will approved simple 3px-rounded rectangular buttons and cards, with chunky offsets softened by 1px blur. Navy shadows use `rgb(19 29 39 / 45%)`; header-button shadows on navy use `rgb(115 151 175 / 50%)`. Button offsets are 4px/4px, increasing to 6px/6px on hover; project cards use 5px/6px, increasing to 7px/8px. Do not restore opaque shadows, pixel-cut button corners or the exaggerated press effect. Apply this treatment to UI-style video overlays and panels; keep illustrated pixel sprites crisp. Navy header and hero sit above light website content sections. This final approval supersedes earlier styling experiments.
+Read the brand kit's `STYLE.md`. Will approved simple 3px-rounded rectangular buttons and cards, with chunky offsets softened by 1px blur. Navy shadows use `rgb(19 29 39 / 45%)`; header-button shadows on navy use `rgb(115 151 175 / 50%)`. Button offsets are 4px/4px, increasing to 6px/6px on hover; project cards use 5px/6px, increasing to 7px/8px. Do not restore opaque shadows, pixel-cut button corners or the exaggerated press effect. Apply this treatment to UI-style video overlays and panels; keep illustrated pixel sprites crisp. Navy header and hero sit above light website content sections. This final approval supersedes earlier styling experiments.
 
 ### Website
 

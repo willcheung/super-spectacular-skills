@@ -1,4 +1,4 @@
-# Video Edit
+# Make My Video Awesome
 
 An [Agent Skill](https://agentskills.io) that edits raw talking-head footage into a finished video: YouTube Shorts, TikTok, Reels, or long-form YouTube.
 

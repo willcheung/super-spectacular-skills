@@ -1,6 +1,6 @@
 ---
 name: remember-my-research
-description: Use when maintaining an evidence-backed research wiki.
+description: Turn sources into a reusable, evidence-backed Markdown research wiki that keeps provenance, contradictions and freshness explicit. Use to start a research wiki, ingest sources, answer from prior research, reconcile conflicting evidence, or audit stale pages.
 license: MIT
 metadata:
   version: "0.1.1"
