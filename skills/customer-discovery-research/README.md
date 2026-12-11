@@ -5,16 +5,16 @@ A portable [Agent Skill](https://agentskills.io) for answering four practical cu
 1. Who recently experienced the product's problem?
 2. What have they already tried, paid for, or kept doing by hand?
 3. Where do they ask questions and get help?
-4. Which ten people are worth interviewing, why, and what should you ask?
+4. Who is worth interviewing (aim for ten), why, and what should you ask?
 
-It searches public conversations, ranks direct accounts above market commentary, reconstructs the manual work left after existing tools, maps communities and live threads, and returns ten evidence-backed interview targets. It also prevents a common research error: claiming someone pays for a product merely because they use it.
+It searches public conversations, ranks direct accounts above market commentary, maps workarounds and communities, and returns up to ten evidence-backed interview targets. It labels evidence based only on snippets and does not equate product use with payment.
 
 ## Use it
 
 ```text
 Use customer-discovery-research for https://example.com.
 
-Find recent firsthand accounts from people who have the problem, what they already tried and still do manually, the communities and conversations where they ask for help, and ten people worth interviewing. Link every account. Separate confirmed spend from price context.
+Find recent firsthand accounts, attempted solutions and manual work, specific help conversations, and up to ten people worth interviewing. Link every account, separate confirmed spend from price context, and recommend one test that could change a decision.
 ```
 
 A narrower prompt also works:
@@ -26,11 +26,12 @@ Use customer-discovery-research to investigate independent developers running th
 ## What you get
 
 - A one-sentence customer pattern
-- Eight to fifteen recent firsthand accounts with direct links
+- Recent firsthand accounts with direct links and retrieval limitations
 - Existing software, workarounds, payment evidence, and manual residue
 - Specific communities and conversations
-- Exactly ten interview targets with a reason and tailored question
+- Up to ten interview targets with a reason and tailored question
 - Product boundaries, risks, interview order, and reusable questions
+- One decision, the smallest credible test, and what result would change the decision
 
 ## What's inside
 

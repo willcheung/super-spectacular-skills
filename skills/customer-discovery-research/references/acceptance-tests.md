@@ -9,16 +9,17 @@ Run these checks against the final report. A failed must-pass check blocks deliv
 - [ ] Every named person has a direct public source link.
 - [ ] Every account labeled firsthand contains first-person experience, a concrete workload, or an active workaround.
 - [ ] Dates, quantities, product names, and short quotes match the source.
-- [ ] Search snippets are not stretched beyond what they show.
+- [ ] Snippet-only evidence is labeled next to the claim and not stretched beyond what it shows.
 - [ ] Vendor essays and product marketing are not counted as firsthand demand.
 - [ ] Product use is not presented as confirmed payment without direct evidence.
 - [ ] Current prices and paid-feature requirements come from official vendor pages.
 - [ ] Manual residue is described after existing tools and workarounds, not guessed from the product category.
 - [ ] Major communities have a specific conversation link or a stated reason one could not be found.
-- [ ] The interview table has exactly ten people.
+- [ ] The interview table has up to ten qualified people and explains any shortfall instead of padding.
 - [ ] Every interview target has a distinct reason, tailored question, and direct source.
 - [ ] Partial and adjacent fits are labeled honestly.
 - [ ] The conclusion distinguishes sourced facts from product recommendations.
+- [ ] The report names one decision, a credible low-cost test, and what observed result would change the decision.
 - [ ] Access failures, stale evidence, uncertain identities, and other coverage gaps are disclosed.
 - [ ] The report does not recommend spam, scraped private contact details, unsolicited DMs, or deceptive outreach.
 

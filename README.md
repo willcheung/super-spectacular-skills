@@ -18,7 +18,7 @@ A collection of portable [Agent Skills](https://agentskills.io) for writing, vid
 | [stock-thesis-to-ink](skills/stock-thesis-to-ink/) | Turn stock research into a readable, source-backed newsletter with a countercase and evidence appendix. |
 | [awesome-animated-shorts](skills/awesome-animated-shorts/) | Make code-animated explainer Shorts that hold attention: topic gate, ranked hooks, five proven story arcs, a 1-3 second visual-change cadence, a voiceover check (long-chunk synthesis, transcript diff, playback speed), and an engagement check that separates real comments from keyword-funnel farming. Ships with the After Hours brand mapping |
 | [engaging-social-posts](skills/engaging-social-posts/) | Draft, score, and iterate Threads, X, and Substack Notes from a build, essay, or video, in the writer's real voice. Mix text with screenshots and clips, run a test-then-repost loop, and follow the Buffer scheduling notes for approved drafts. Ships with Will's X voice profile. |
-| [customer-discovery-research](skills/customer-discovery-research/) | Find recent firsthand accounts of a product problem, what people already tried or still do manually, where they ask for help, and exactly ten evidence-backed interview targets. |
+| [customer-discovery-research](skills/customer-discovery-research/) | Find firsthand accounts, existing workarounds, help conversations, and up to ten evidence-backed interview targets. End with one decision and a test that could change it. |
 
 ## Install
 

@@ -1,6 +1,6 @@
 ---
 name: customer-discovery-research
-description: Find firsthand accounts of a product problem, what people already tried and still do manually, the communities and conversations where they seek help, and ten evidence-backed interview targets. Use for customer discovery, problem validation, demand research, buyer interviews, or community mapping.
+description: Find firsthand accounts of a product problem, existing workarounds, places people seek help, and up to ten evidence-backed interview targets. Use for customer discovery, problem validation, buyer interviews, or community mapping.
 license: MIT
 metadata:
   version: "0.1.0"
@@ -17,7 +17,7 @@ Answer four questions with current, firsthand evidence:
 1. Who recently experienced the problem the product solves?
 2. What have they already tried, paid for, or continued doing by hand?
 3. Where do people like them ask questions and get help?
-4. Which ten people are worth interviewing, why, and what should we ask each one?
+4. Who is worth interviewing (aim for ten), why, and what should we ask each one?
 
 A useful result identifies people with lived behaviour. It does not pad the report with vendor essays, generic market commentary, or unsupported buyer personas.
 
@@ -67,12 +67,13 @@ Record each candidate before writing:
 | Evidence strength | 1–5 using `references/evidence-rubric.md` |
 | Product fit | Excellent, good, partial, or adjacent |
 | Canonical URL | Direct post, thread, issue, or discussion link |
+| Retrieval and support | Full original, full mirror, or snippet only; record which claims the text supports |
 
-Canonicalize mirrors and search-result URLs back to the original platform when the author and post ID are available. A snippet supports only what the snippet shows. If a blocked page prevents verification, mark the limitation or leave the claim out.
+Canonicalize mirrors and search-result URLs back to the original platform when the author and post ID are available. Label snippet-only evidence next to the claim and say what it actually shows. If the snippet does not establish the author, firsthand experience, or the relevant detail, leave that claim out. Keep retrieval confidence separate from problem fit.
 
 ### 3. Answer question one: who has the problem?
 
-Lead with eight to fifteen recent firsthand accounts. For each one provide:
+Aim for eight to fifteen recent firsthand accounts. Return fewer when evidence is thin and say what could not be verified. For each one provide:
 
 - person and date
 - direct link
@@ -115,7 +116,7 @@ A homepage alone is weak. Include a specific reason each community fits and at l
 
 ### 6. Answer question four: who should we interview?
 
-Choose exactly ten people for learning value, not follower count. Across the list, cover as many of these roles as the evidence allows:
+Aim for ten people; return fewer if fewer meet the evidence bar. Do not fill the list with weak or duplicate candidates. Choose for learning value, not follower count. Across the list, cover as many of these roles as the evidence allows:
 
 - clearest statement of the core problem
 - active workaround builder
@@ -149,6 +150,8 @@ End with:
 
 Keep recommendations separate from sourced facts. An adjacent problem can reveal a boundary without proving product fit.
 
+End with one decision the research informs and the cheapest credible next test. Separate **what we observed** (linked evidence) from **what we infer** (an unproven hypothesis). Name the behavior to observe and what result would change the decision. Public complaints or interview interest alone do not establish adoption, repeat use, or willingness to pay.
+
 ### 8. Verify before delivery
 
 Run the behavioral checks in `references/acceptance-tests.md`. At minimum confirm:
@@ -158,7 +161,9 @@ Run the behavioral checks in `references/acceptance-tests.md`. At minimum confir
 - firsthand accounts are distinguishable from vendor commentary
 - no payment claim exceeds the evidence
 - each community has a specific reason or conversation
-- the interview list contains exactly ten people
+- the interview list contains up to ten qualified people, with any shortfall explained
+- snippet-only claims are labeled and scoped to the retrieved text
+- one decision and next test state what result would change the decision
 - every target has a distinct workflow-specific question
 - conclusions state uncertainty and product boundaries
 

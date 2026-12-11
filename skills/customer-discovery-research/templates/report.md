@@ -16,9 +16,9 @@
 
 ## 1. Who recently experienced the problem?
 
-| Person and date | Firsthand account | Existing stack and workaround | Residual pain | Strength / fit |
-|---|---|---|---|---|
-| <name, date, direct link> | <short sourced account> | <tools and manual process> | <what remains> | <1–5 / excellent-good-partial-adjacent> |
+| Person and date | Firsthand account | Existing stack and workaround | Residual pain | Strength / fit | Retrieval and support |
+|---|---|---|---|---|---|
+| <name, date, direct link> | <short sourced account> | <tools and manual process> | <what remains> | <1–5 / excellent-good-partial-adjacent> | <original, full mirror, or snippet only; what it supports> |
 
 ## 2. What have they already tried?
 
@@ -42,11 +42,13 @@
 |---|---|---|
 | <name and direct link> | <audience and type of help> | <thread links> |
 
-## 4. Ten people worth interviewing
+## 4. People worth interviewing (up to ten)
 
 | # | Person | Why this person | What to ask | Source |
 |---:|---|---|---|---|
 | 1 | <name or handle> | <evidence-backed learning value> | <workflow-specific question> | <direct link> |
+
+<If fewer than ten qualify, explain the evidence gap.>
 
 ## Product lesson
 
@@ -62,6 +64,14 @@
 3. What is the smallest useful unit the product should show or save?
 4. How do you decide whether the result is trustworthy? What evidence must accompany it?
 5. What would stop you from trying or installing this after the first use?
+
+## Decision and next test
+
+- **Observed:** <sourced facts>
+- **Inferred:** <hypothesis, not yet established>
+- **Decision:** <what this research informs>
+- **Cheapest credible test:** <who, what they do, and what behavior to observe>
+- **What would change the decision:** <result that would make us proceed, revise, or stop>
 
 ## Coverage gaps
 
