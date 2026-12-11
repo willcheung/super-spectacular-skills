@@ -1,0 +1,4 @@
+interface:
+  display_name: "Customer Discovery Research"
+  short_description: "Find firsthand demand, workarounds, communities, and interviews"
+  default_prompt: "Use $customer-discovery-research for this product. Find recent firsthand accounts of the problem, what people already tried or still do manually, where they ask for help, and exactly ten evidence-backed interview targets. Link every account and do not infer spend without evidence."
