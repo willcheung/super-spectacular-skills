@@ -2,43 +2,13 @@
 
 This profile belongs to the repository owner. Apply it only when the owner is the one asking (they identify themselves, or active instructions identify the profile as theirs). For anyone else, ask for their handle, colors, and font, or use neutral defaults; never put this handle on someone else's video.
 
-## After Hours — approved 2026-11-08
+## Visual identity: read the brand kit
 
-Will approved After Hours for the channel identity and video artwork. This supersedes the earlier terracotta palette and its restriction on blue accents. These are stated preferences, not evidence of click-through or retention improvement.
+Colors, fonts, artwork, banners, end cards and animation rules live in the owner's brand kit, `docs/brand/` of the private repo [willcheung/vibe-coding-dad](https://github.com/willcheung/vibe-coding-dad/tree/main/docs/brand). Use a local checkout if one exists, otherwise clone it; if you can't reach it, ask. Read its `README.md` first (current approved direction and asset status), then `STYLE.md`, and `ANIMATION.md` before any illustration or animation. This file doesn't repeat the palette, so it can't go stale; when the kit changes direction, nothing here needs updating.
 
-| Element | Value |
-|---|---|
-| Handle | `@vibecodingdad` |
-| Wordmark | lowercase `vibe coding dad` followed by a pale-blue block cursor |
-| Night navy | `#131D27` |
-| Muted blue | `#7397AF` |
-| Chalk | `#E7EBDF` |
-| Pale blue | `#B9DCE8` |
-| Typography | legible monospace for identity and labels; readable text for longer explanations |
-| Illustration | original 16-bit pixel art, beige computers, nighttime workbench, warm desk lamp, muted blue environment |
-| End card | wordmark, handle and a relevant next-video action |
-
-The owner's brand kit (approved concept, banners, `README.md`, `STYLE.md`, `ANIMATION.md`) lives in `docs/brand/` of the owner's private repo [willcheung/vibe-coding-dad](https://github.com/willcheung/vibe-coding-dad/tree/main/docs/brand). Use a local checkout if one exists, otherwise clone it; if you can't reach it, ask. Read the kit's README first: it holds the current approved direction and asset status, and it overrides this file where they differ. Font selection is pending production verification; the generated concept is a visual reference, not a font specification.
-
-For video illustrations and animations, read the brand kit's `ANIMATION.md` for production construction, motion and delivery checks.
-
-### Channel and in-video artwork
-
-Use After Hours for the channel banner, end cards, chapter graphics, explanatory illustrations and animations. Will likened the atmosphere to Wreck-It Ralph: chunky pixels, warmth and the sense of a small world inside the computer. Create original scenes and characters. Use deliberate pixel clusters, limited colors and simple readable silhouettes.
-
-Animations can use stepped sprite motion, cursor movement, progressive diagram construction and game-like transitions when they explain the story. Build each movement around the point being made. Keep proof readable, use actual screenshots for factual product demonstrations, and label conceptual illustrations when necessary. Existing real-room footage, voice/audio preferences and full-screen proof guidance below remain applicable.
-
-### Thumbnails
-
-Choose the composition, colors, typography, imagery and degree of stylization for the individual video's promise and discovery surface. The thumbnail may depart from the After Hours palette and pixel style. Branding is optional and small when used; prioritize an honest compelling hook, readability and the viewer's reason to click. Use Will's real expressions and actual project evidence where relevant. Evaluate thumbnails individually and test hypotheses before claiming a performance benefit.
-
-### Final approved UI treatment — 2026-11-08
-
-Read the brand kit's `STYLE.md`. Will approved simple 3px-rounded rectangular buttons and cards, with chunky offsets softened by 1px blur. Navy shadows use `rgb(19 29 39 / 45%)`; header-button shadows on navy use `rgb(115 151 175 / 50%)`. Button offsets are 4px/4px, increasing to 6px/6px on hover; project cards use 5px/6px, increasing to 7px/8px. Do not restore opaque shadows, pixel-cut button corners or the exaggerated press effect. Apply this treatment to UI-style video overlays and panels; keep illustrated pixel sprites crisp. Navy header and hero sit above light website content sections. This final approval supersedes earlier styling experiments.
-
-### Website
-
-Preserve every word of current website copy, as well as its structure, section order, layout, content hierarchy, navigation, responsive behavior and working interactions. Apply After Hours through styling and appropriate artwork within that structure. The concept board's alternative homepage layout is illustrative and is not the approved website implementation.
+- Handle: `@vibecodingdad`.
+- Thumbnails have creative freedom: choose composition, colors, type and imagery for the video's hook and discovery surface, not the in-video palette. Use Will's real expressions and real project evidence. Branding is optional and small. Test ideas before claiming a performance benefit.
+- Real screenshots and recordings stay sharp and unstyled as proof; brand styling goes on the cards and boards around them.
 
 The owner's private tracker (retention benchmarks, results log, roast-my-short predictions) is named in their workspace instructions (AGENTS.md). Pass it to `roast-my-short` as `--tracker`.
 
