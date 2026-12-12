@@ -52,6 +52,8 @@ yt-dlp --flat-playlist --print "%(view_count)s | %(channel)s | %(title)s | %(url
 yt-dlp --skip-download --write-info-json --write-comments -o "%(id)s" "URL"   # top comments in <id>.info.json
 ```
 
+yt-dlp's `channel_follower_count` can misread million-subscriber channels as two or three digits (a 1.87M channel came back as 187). Treat any count under 1,000 as unverified and confirm it on the watch page before calling a channel small.
+
 Compare like with like: same format, similar length and upload age. A multiple over a channel's recent median marks an outlier; it does not explain why. Public counts do not reveal another channel's CTR or retention.
 
 ## 4. What is on screen
@@ -70,7 +72,11 @@ Frames often change the finding: a spoken number can differ from the one on scre
 
 ## Rate limits and fallback
 
-YouTube's caption endpoint can return HTTP 429 after a few videos in a row. Pause between videos and work one at a time. If it persists, use a browser: open the watch page, expand the description ("...more"), click "Show transcript", and read the transcript panel. Mark the source as a browser capture.
+YouTube's caption endpoint can return HTTP 429 after a few videos in a row. Pause between videos and work one at a time. A few hundred yt-dlp metadata lookups in one session can get the IP blocked for transcripts too (`IpBlocked`), and an unsigned browser then hits a CAPTCHA. Never solve a CAPTCHA.
+
+When that happens, use the creator's own signed-in browser if one is available. Open the watch page, expand the description ("...more"), click "Show transcript", then read the page text: with the panel open it holds the chapters, the full timestamped transcript, the verified subscriber count, the view count and the date. In a script, the button can be found by its "Show transcript" text and clicked, then the page text read in one pass. Mark the source as a browser capture.
+
+Batch searches are cheap (`--flat-playlist`). Per-video lookups are what trip the limit, so filter on views first and fetch details only for the shortlist.
 
 ## Where results go
 

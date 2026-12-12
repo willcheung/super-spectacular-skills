@@ -4,7 +4,7 @@ One skill, two formats. Decide from what the user asks for; if they don't say, i
 
 | | Short (Shorts / TikTok / Reels) | Long-form YouTube |
 |---|---|---|
-| Canvas | 1080×1920 | 1920×1080 (shoot 4K so you can punch in) |
+| Canvas | 1080×1920 | 1920×1080 composition (shoot 4K so you can punch in); render the upload natively at 4K with `--resolution landscape-4k` |
 | Target length | Start around 35–50 s when useful; let the complete story earn its length | Match the promised experience; preserve meaningful pauses |
 | Zoom rhythm | Deliberate emphasis, with amplitude and cadence from the profile | Calm framing; motivated, restrained changes |
 | Graphics density | Proof, explanation, orientation or a joke when needed | Large proof and concept takeovers; a calm face between them |
@@ -31,3 +31,14 @@ What actually worked on a 12-minute edit (2026-10-26): one HyperFrames compositi
 ## Separate screen and face recordings
 
 When the creator records the screen silently and the face-cam separately, the face-cam audio is the master track. Cut the A-roll from the face-cam transcript first, then place each screen clip on the words that describe it (the creator usually filmed while watching the recording, so the spoken cue tells you which file and which moment). Layouts, in order of preference: full-screen takeover with the face in a small corner bubble during demos; straight cuts between face and screen for short proofs. Trim dead cursor time inside a screen clip instead of speeding up the whole clip, and match the screen clip's length to the line, not the other way round. Ask for a re-record rather than stretching a clip that's too short.
+
+## Show-and-tell explainers (long-form)
+
+A different long-form shape from the story or opinion piece: the creator walks through their own tools or setup ("I tried these agents", "here's my stack"), and the screens are the content. The talking head carries the transitions and the verdicts; the screens carry the proof.
+
+- **Screens fill most of the runtime.** Full-frame screen share with the face in a small corner bubble, no source labels on top; it should feel like a live demo, not a documentary cutting to evidence. Face-only stretches are for the bridges between demos and the verdicts. A screen share is also the cleanest place to hide a run of jump cuts.
+- **Cut screens to the words, not to the file.** One recording usually covers several things the creator says. Split it into short segments and put each on the phrase it shows: the settings page on "settings", the model picker on "any model". When the creator sends new recordings to replace old ones, re-map each line again instead of swapping whole files.
+- **Fit the action to the line.** Speed long recordings (about 1.1–2×) so the action finishes with the sentence. Hold the frame still until the creator reaches the line the scroll shows. Zoom in on small text while he reads it, then pull back.
+- **One visual thread.** A recurring board (an org chart, a roster, a scorecard) that reappears at each chapter with its new state connects the demos. Its labels use the creator's words: "ME" if they say "me", and a tag only for something they actually say ("unlimited").
+- **Trim tangents and repeats.** A bridge to a side tool or story that doesn't serve the comparison, and end recaps that repeat a verdict already given, are the first cuts when the creator asks to tighten.
+- **Privacy is heavier.** Every screen is someone's real account. Blur by category (see lessons.md, 2026-12-08), get a full-size review of every recording, and drop blurs that hit nothing private.

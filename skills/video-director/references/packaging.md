@@ -13,6 +13,12 @@ Prepare a small number of distinct, supportable concepts, usually two or three. 
 
 Recommend one with a concrete tradeoff. Check the pair for duplicated meaning, vague claims, misleading implications, likely truncation and readability at feed size. Shared topic words can help orientation; assess whether the image/text adds information rather than enforcing zero shared words. Use a real frame or proof object where available and honor the creator's expression and design preferences. Thumbnail word count follows legibility, not a universal one-word or three-word ceiling.
 
+**Browse means strangers.** On Home and Suggested, the viewer doesn't know the creator, the agents' nicknames or the series. In half a second they recognise only famous names (ChatGPT), plain categories (AI agents) and a stake (a loser, a winner, money). Write the title for them and leave inside names for the video.
+
+**The title doesn't repeat the thumbnail's message.** If the thumbnail already says who lost (a red X on a famous logo), a title ending "…ChatGPT Lost" says it twice. Let the title ask the next question instead ("ChatGPT vs 3 AI Agents. Only One Got the Job."): the thumbnail gives the loser, and the title hides the winner.
+
+**Test hooks, not wordings.** Two titles with the same hook ("I tried 4, ChatGPT lost" against "I tested 4 so you don't have to, ChatGPT got fired") teach almost nothing and split thin traffic. A useful pair differs in what makes people click: a known outcome against a hidden one, the contest against a price upset. On a small channel, launch a re-upload with one strong package and read it at 48 hours rather than splitting its first push. Keep the thumbnail fixed when testing titles.
+
 For tests, state the hypothesis and changed variable. Thumbnail-only changes can test a visual idea; changing title and thumbnail together compares packages. Use the available native test and its reported outcome, with no fabricated winner or predicted uplift. Sequential swaps and unrelated uploads do not isolate causality. Preserve previous packages and record changes in the project's existing notes.
 
 ## Delivery package

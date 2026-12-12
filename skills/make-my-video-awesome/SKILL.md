@@ -75,6 +75,10 @@ python3 scripts/transcribe.py cut PROJECT_DIR
 
 Read the cut's transcript start to finish. Look for stray fragments at segment seams ("and, but if…", a half "during"). Transcript word times can still drift (Whisper by 0.4–0.6 s or more; Parakeet less), so when a seam is dirty, find real silence with `python3 scripts/energy.py CLIP FROM TO` and move the boundary into it. Trust the energy bars over the transcript. Re-cut until the transcript reads clean.
 
+Then remove mic taps in the pauses: `python3 scripts/declick.py fix PROJECT_DIR`. Run it again after every re-cut (cut.py rewrites `cut.mp4`; delete `cut.preclick.mp4` first). It only touches isolated ticks in silence, never speech.
+
+After trimming a filler word ("so", "and", "uh") at a seam, transcribe just that stretch of the new cut (a few seconds, `npx hyperframes transcribe`) and read it. Quiet fillers are often missing from the clip transcript, and the edit's own label text maps source words, so it can show a word as cut when the audio still has it, or the reverse.
+
 ### 5. Plan the beats, then build the dress
 
 Before designing graphics, list the moments where **real material** would beat a generated graphic (the creator's screenshots, screen recordings, dashboards, chat threads, posts they're reacting to, their blog post's images) and ask for them, or pull them from sources the creator points you to. Real footage of the thing reads as genuine; recreated UI reads as AI-generated, and short-form audiences notice. Generate a graphic only when nothing real exists or the point is conceptual (a thesis line, a counter, a meme beat). See style.md, "Real material first".
@@ -123,6 +127,8 @@ npm run render -- --output renders/NAME.mp4
 python3 scripts/verify.py renders/NAME.mp4
 ```
 
+Long-form for YouTube: after the 1080p render passes verify, render again natively at 4K (`npm run render -- --resolution landscape-4k --output renders/NAME-4k.mp4`) and verify that file too. Upload the 4K file; keep the 1080p file as the master and the source of the share copy.
+
 The renderer caches frames in the system temp folder (roughly 9 GB for 10 minutes of 1080p), so point `TMPDIR` at the drive that holds the project and check its free space first; a full system disk fails the render partway through.
 
 Render only after the user approves the preview. Then check the verify output: bt709 tags (an HDR tag means players will wash it out), zero frozen spans on camera (still spans on boards, cards and full-screen screenshots are expected), sensible luma levels. Look at the contact sheet before saying it's done.
@@ -165,6 +171,7 @@ In the edit:
 
 - **Washed-out color.** iPhone HDR footage labelled HDR got tone-mapped twice; then a hand grade overshot. `cut.py` now converts HLG with a LUT fitted to HyperFrames' own preview and labels output SDR. Details in color.md.
 - **Stray words at seams.** Trusting Whisper's timestamps. Use `energy.py`.
+- **Mic taps.** Broadband and high-pass click detectors flagged hundreds of consonants per chapter, and `adeclick` changed nothing. `declick.py` only takes ticks that sit alone in a pause.
 - **Disk full mid-project.** The user freed space by deleting files, including a raw clip and `cut.mp4`. Before telling someone to free space, name what is safe to delete; if raw clips vanish, ask where the originals live (camera roll, external drive) instead of guessing.
 - **Studio edits the HTML.** The preview stamps `data-hf-id` attributes onto elements. Any regex edit must tolerate extra attributes, and should assert it matched.
 - **Face-tracked props drift.** People move their heads a lot while talking. Without face tracking, put meme gags on the full frame (top/bottom text, vignette, punch-in), not on the face.
