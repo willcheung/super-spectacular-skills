@@ -30,7 +30,7 @@ If the topic is abstract (a protocol, an architecture), anchor it to a physical 
 
 Avoid: bare genuine questions ("how does X work?" with no tension) and pure shock hooks; both repeatedly flopped even on strong channels. Frame 1 shows the premise visually, not a title card: the dumb version, the two figures, the countdown already running.
 
-## 3. Pick the story arc (five proven shapes)
+## 3. Pick the story arc (five proven shapes; F is optional)
 
 | Arc | Shape | Best for |
 |---|---|---|
@@ -39,6 +39,9 @@ Avoid: bare genuine questions ("how does X work?" with no tension) and pure shoc
 | C. Journey with a ticking scale | A countdown, a size ladder, or an assembly order pulls the viewer forward | Processes with real numbers/timestamps |
 | D. Level 1 to 5 replay | The same scene replays, upgraded each level; an on-screen checklist grows | Skill/behavior topics, before-after |
 | E. Contrast machine | Two figures (manual vs automated, old vs new), a visible meter, a twist in the last 2 seconds | Comparisons, "stop doing X by hand" |
+| F. Moment → Consequence → Turn → Takeaway | Start in a recognizable everyday moment (not a topic label); attach a concrete cost (time, money, safety, privacy); reveal the turn or mechanism under the hood; close with one concrete thing to do or watch for | Everyday or non-technical explainers; turning a dry topic into a relatable story |
+
+A–E are the proven shapes. **F is an optional reference**, not a required rule. Use it when a familiar moment plus a real cost will carry the story. For a news explainer with no neat hack, the takeaway is what to watch for.
 
 Every arc installs a **forward-pulling device in frame 1** (counter, countdown, checklist, meter, headline card) and **withholds the payoff to the final seconds**. If nothing on screen is visibly unfinished, viewers leave.
 
@@ -81,7 +84,7 @@ Brand application: for the repo owner's channel, apply these mechanics in the **
 
 ## 7. Rebuild recipe (steal a format, change the topic)
 
-1. Pick a proven video and name its arc (A-E) and its forward-pulling device.
+1. Pick a proven video and name its arc (A–E, or optional F) and its forward-pulling device.
 2. Map your topic onto the same beats, one for one. Keep the device, change the world.
 3. Write the hook from the ranked list; if your topic can't support patterns 1-3, pick a different topic, not a weaker hook.
 4. Voice it (see Voiceover), then build with the house pipeline (HyperFrames per the project instructions), word-timed to the approved, sped voice track.
