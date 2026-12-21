@@ -12,6 +12,15 @@ One idea, one receipt. Start with a 35–50 second scope where useful; shorter d
 | Payoff | 35–45 s | What it means for the viewer: a decision rule, a lesson, or the twist. Must pay off the hook's promise. |
 | Close | last 3–5 s | A callback or a question for the comments, then the CTA. No "this is the kind of stuff I…" warm-up. |
 
+## Optional story: Moment → Consequence → Turn → Action
+
+One way to turn a helpful or dry topic into an engaging Short. Optional; the Shape table above still applies.
+
+- **Moment:** start in a recognizable everyday moment, not a topic label.
+- **Consequence:** give the problem a real cost (time, money, safety, privacy).
+- **Turn:** show what changed, or the mechanism under the hood.
+- **Action:** leave one concrete thing to do or watch for.
+
 ## Rules
 
 - **One idea.** If you're explaining two things, it's two Shorts. Put the second in the brief's "not in this one" line and tease it in the close if it's next.
