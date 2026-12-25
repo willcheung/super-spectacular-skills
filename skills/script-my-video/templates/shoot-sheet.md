@@ -70,6 +70,20 @@
 
 These are planning hypotheses. Review Shorts with the Shorts rubric; review long-form for its opening promise, chapter progression and earned payoff.
 
+## Script lock (long-form; all must pass before filming)
+
+| Chapter | Question it opens | Creator's own moment | Proof | Answer line | Bridge out |
+|---|---|---|---|---|---|
+| A2 | | | | | |
+
+- [ ] No empty cells above
+- [ ] Read start to finish as a stranger: no repeats, no lost spots
+- [ ] Talked through once on a phone and timed: <mm:ss>
+- [ ] Time spans said aloud; every on-screen question has a spoken answer
+- [ ] Setup test matches: file resolution (4K), exposure, white balance, distance, clothes, mic
+
+**Safety set before packing up:** bridges ×2 · answer lines ×2 · 10 s of silence · closed-mouth thumbnail faces
+
 ## Questions before filming
 
 - [NEED] <every open fact, in one list>

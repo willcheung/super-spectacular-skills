@@ -174,6 +174,8 @@ For Will's video scripts (Shorts, YouTube, shoot sheets), this section overrides
 - **PG-13 by default:** edgy takes and sarcasm yes, sexual or gross-out jokes no, unless Will asks.
 - Borrow Fireship's moves, never its jokes, catchphrases, or sign-off. Write new jokes from Will's own material.
 
+**2026-12-12 · Video explainers.** Will finds generic self-deprecating tags after a mishap cheesy. Let the screen land the humor. When a viewer could learn from the mistake, explain the action, what happened, what he asked for next and how to check it. This preference takes priority over the earlier joke cadence.
+
 ## Social posts: LinkedIn and X (Will, 2026-10-29)
 
 Options to reach for, not a template. Will rewrote a drafted LinkedIn post himself, cutting a ~150-word paragraph post to under 40 words after asking twice for shorter. His version suggests some moves for social copy that promotes a video or post; use the ones that fit and vary the shape:

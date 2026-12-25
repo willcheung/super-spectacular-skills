@@ -2,6 +2,8 @@
 
 Read the current plan, viewer brief, final cut or transcript, creator voice/brand profile, and prior package before making options. Keep approved facts and creative choices. At planning time use provisional chapter times; an upload-ready package requires timings from the final cut.
 
+**Will’s YouTube title preference · 2026-12-16.** Use natural mixed capitalization. Sentence case and title case are both available. Preserve acronyms and proper names. Avoid entire titles in lowercase or uppercase. Borrow the way a reference title names a consequence the viewer cares about while keeping the channel’s own voice. This preference concerns video titles. Decide thumbnail lettering separately.
+
 ## Title, thumbnail and opening together
 
 Name the intended discovery surface. Search packaging should make the requested task or question clear; Home and Suggested packaging should make the story and viewer stake clear. A tool name belongs where it helps the viewer recognize the promise. Neither an emotion-only title nor a keyword-first title is universal.
@@ -21,13 +23,15 @@ Recommend one with a concrete tradeoff. Check the pair for duplicated meaning, v
 
 For tests, state the hypothesis and changed variable. Thumbnail-only changes can test a visual idea; changing title and thumbnail together compares packages. Use the available native test and its reported outcome, with no fabricated winner or predicted uplift. Sequential swaps and unrelated uploads do not isolate causality. Preserve previous packages and record changes in the project's existing notes.
 
+When a creator mixes earlier options, rebuild the shortlist from the exact chosen pairs. Show each title under its actual thumbnail at feed size. Check that the subject, comparison labels and question survive the duration badge. For an independent review, provide a clean sheet without rankings. Keep the approved pairs consistent in the plan, upload text and filenames when revisions change the lettering or image.
+
 ## Delivery package
 
 Include what this format and destination need:
 
 - Selected title and matched thumbnail; alternatives only when useful.
 - Description opening that truthfully continues the promise, followed by useful resources, source links and relevant disclosures. Retain necessary context rather than hiding facts to manufacture curiosity.
-- Final chapter timestamps and plain labels for long-form. Check current platform requirements when preparing a live upload; verify every boundary against the final cut. Never present invented or provisional times as final.
+- Final chapter timestamps and plain labels for long-form. Group adjacent steps that answer the same viewer question. Keep useful jump points such as the first attempt, the explanation, the finished result and the verdict. On-screen chapter headings can span several shots. Check current platform requirements when preparing a live upload; verify every boundary against the final cut. Never present invented or provisional times as final.
 - Native captions or corrected `.srt` for long-form where requested; check proper nouns and factual terms against the audio. Burned-in captions follow format and creator preference.
 - A relevant next video for end screen, playlist or Shorts Related video where available. Recommend based on the next viewer question, not a generic subscription request.
 - A specific viewer question for the description or pinned comment when useful. Drafting a comment does not authorize posting it.

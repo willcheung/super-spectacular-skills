@@ -44,8 +44,27 @@ Sarcasm and sincerity can coexist: keep the creator's humor in the asides, and l
 - **Clips of other people's talks or videos:** keep them short and comment on them (fair use). Never re-upload a talk.
 - **Sources go in the description.**
 
+## Script lock: before filming a long-form
+
+The goal is one shoot. Most reshoots come from something missing on paper (a personal moment, a bridge, an answer), not from a bad take. Don't hand over the sheet as ready to film until all five pass. If one fails, fix the script.
+
+1. **Chapter map.** Fill one row per chapter. An empty cell is a future reshoot.
+
+   | Chapter | Question it opens (as spoken) | The creator's own moment | Proof on screen | Answer, in one spoken line | Bridge into the next chapter |
+   | --- | --- | --- | --- | --- | --- |
+
+   For opinion, career and "what's coming" videos, every chapter needs a true moment. For a tutorial or demo, the moment can be what happened on screen. If the creator has none for a chapter, shorten it, merge it or cut it. Never invent one.
+2. **Story interview.** Get the moments before writing. For each chapter ask: What happened? What did you feel? What small, unflattering detail do you remember? What do you think now? "I don't know" is a usable answer. Put the best answers on the sheet as question prompts, not as lines to read.
+3. **Stranger read.** Read only the spoken words, in order, as someone who has never seen the channel. Mark each place where you'd leave, get lost or hear a point twice. Keep one version of each point. Check where the strongest personal moment sits: the opening can hint at it, but something has to be left for the middle. When the creator asks for an independent review, run it here, on the script, as well as on the edit.
+4. **Talk-through.** The creator talks through the whole sheet once into a phone, without filming. Transcribe it, time each chapter, and read the joins between chapters. Cut or rewrite whatever drags, then lock the script. This takes one read; a reshoot takes a session.
+5. **Self-contained lines.** Every number has its time span said aloud ("by 2032", "a year"). Every question on a card has a spoken answer. No chapter starts with a "so" or "this" that points to a line that might be cut.
+
+After the lock, new ideas go on a list for the next video unless they fix a failed check.
+
 ## Filming
 
+- **One setup for the whole script.** Lock exposure, white balance, camera distance, clothes and mic, and shoot a 10-second test. Read the test file's real resolution (4K if the video will be delivered in 4K), because a 4K export can't add detail the camera didn't record. Compare its first frame with the last session before continuing. Matching two sessions later costs more than setting up once.
+- **Before packing up, record the safety set:** each bridge twice, each chapter's answer line twice, 10 seconds of silence, and 5 seconds each of two or three closed-mouth expressions for the thumbnail. Then tick off every row of the chapter map.
 - **Record in segments the creator can redo separately,** one chapter at a time, each opening with its bridge line.
 - **Screen-recorded demos:** script the talking points and the clicks, not every word. Record the real thing slowly, with a visible cursor.
 - **Screen and face recorded separately** (silent screen capture, face-cam carries the audio): record the screen first, one file per chapter or demo, named by chapter (`03-lessons-file.mov`). Then film the face-cam while the recording plays on a monitor, so the creator describes what's actually on screen and the words line up with the clicks. Keep one camera position for the whole session, with room on one side for a picture-in-picture, and say cues out loud ("screen: the config part", "redo that").

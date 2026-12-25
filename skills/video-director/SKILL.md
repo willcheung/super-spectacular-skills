@@ -13,6 +13,10 @@ Read the project's `AGENTS.md`/`CLAUDE.md` for the tracker, current findings, pl
 
 Confirm the format and discovery surface: Short versus long-form; Shorts feed, Home, Suggested or Search. Separate supplied facts, creator preferences, observed results and hypotheses. Keep private account results in their existing tracker.
 
+### Choose a long-form style by topic · 2026-12-16
+
+Treat successful creators as a source of options. Ask what the viewer needs to see to trust this particular story. When the creator has unusual firsthand access, try a lightly edited conversation that names a concern, explains it calmly from experience and leaves the viewer with a useful next step. On a crowded topic, identify what only this creator can show. A real decision, demo or failure can carry the story. Mix approaches when it helps, letting the confession breathe and cutting to evidence where the viewer might doubt a claim. Explain the fit in the plan. Public views alone cannot establish which style worked.
+
 ## Choose the stage
 
 | Request | Action | Completion |

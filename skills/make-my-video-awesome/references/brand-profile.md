@@ -8,6 +8,7 @@ Colors, fonts, artwork, banners, end cards and animation rules live in the owner
 
 - Handle: `@vibecodingdad`.
 - Thumbnails have creative freedom: choose composition, colors, type and imagery for the video's hook and discovery surface, not the in-video palette. Use Will's real expressions and real project evidence. Branding is optional and small. Test ideas before claiming a performance benefit.
+- Use square corners on thumbnail cards, screenshots, photo frames, labels and callouts, including when adapting older covers. Use a hard burnt-orange offset shadow on ink headline cards.
 - Real screenshots and recordings stay sharp and unstyled as proof; brand styling goes on the cards and boards around them.
 
 The owner's private tracker (retention benchmarks, results log, roast-my-short predictions) is named in their workspace instructions (AGENTS.md). Pass it to `roast-my-short` as `--tracker`.
@@ -49,3 +50,24 @@ The owner's private tracker (retention benchmarks, results log, roast-my-short p
 - 2026-12-11 — Remove the small clicks from accidental mic taps; he hears them in the pauses. Trim filler "so" at the front of lines when he points it out, and close pauses longer than about a second between lines.
 - 2026-12-11 — He will record a short voice-over pickup to bridge a reordered line ("One of them even negotiated our HVAC bill down."). Offer one when a teaser or reorder needs a connecting line; use his last complete take.
 - 2026-12-11 — Shoot notes for the next long-form: film at 4K, sit further back from the camera, and light from the side, not flat from the front. His face read too big and a bit flat next to his earlier videos.
+- 2026-12-12 — In explainers Will prefers the actual mishap to carry the humor. Skip a generic reaction line or joke stamp and give the viewer time to notice the detail.
+- 2026-12-13 — For a narrated long-form walkthrough, Will wants to deliver the opening and ending straight to camera. Time his narration to the actual screen recording and mark where to look at the screen. Use the corner circle for play and clear it when viewers need to inspect the controls or compare both sides.
+- 2026-12-13 — Will prefers the native HyperFrames preview for rehearsals and review. Keep timing and spoken cues in the editable project so he can scrub and review with its existing controls. Keep rehearsal prompts out of the delivery cut.
+- 2026-12-14 — Will prefers revisions in place. Update the active HyperFrames edit and reuse its preview link. Keep the raw recordings intact. Make separate versions when he asks for a comparison.
+- 2026-12-14 — When a duration is the proof, Will wants enough of the original task screen to see what was timed. Underline or circle the time in context. In a narrated game walkthrough, stay with play and the corner camera through the middle, then return to the full camera for the sign-off.
+- 2026-12-14 — Show-and-tell long-form: after the intro (about the first 1:20), no full-frame face until the closing lines; screens with the corner circle carry everything between. A few seconds of full-frame face early in the hook are welcome. His recordings often contain the exact words he says on camera: find each one and match them.
+- 2026-12-14 — Treat his rough script as a reference, not a script to follow. Use its hints ("show Persistent mode 2 at 0:13", the 22% screenshot) where they fit, and use your own judgement elsewhere.
+- 2026-12-14 — For a "how it got better" detail, he likes close-up crops of the before and after side by side with short labels ("First grip", "Revised grip"), not full renders.
+- 2026-12-15 — For narrated demos, Will prefers uninterrupted action through the middle. Skip menus and pauses unless they demonstrate the point. The earlier camera timing was specific to one edit. Return to his face for a personal verdict or a bridge when the alternative screen adds nothing.
+- 2026-12-15 — Will likes a small chapter heading that stays visible through a section. For a short recap, reveal each useful takeaway as he says it and keep earlier items under the same heading through the last one. Check legibility at phone size. If crowded, shorten the labels or give the recap more room.
+- 2026-12-15 — For comparison covers, Will wants recognizable subjects at comparable scale. Find a clean frame without stray game or app status text. Try concrete labels that explain what changed and show the title and thumbnail together at feed size.
+- 2026-12-16 — When choosing a thumbnail portrait, Will prefers a natural reaction from the current shoot with direct eye contact. Keep the hairline clean without a halo or outline.
+- 2026-12-16 — For narrated split-screen comparisons, Will prefers one moving panel at a time. Freeze and dim the other panel, then switch both on the same beat so viewers know where to look. Size the shared title for phone playback.
+
+- 2026-12-17 — Will likes edits and animation, including in conversational videos. Choose full-camera time by topic and scene, with no default percentage. For demonstrations, follow the Dec 7 screen-share treatment. Give the screen room and move the face bubble if it covers evidence.
+- 2026-12-17 — Will wants visuals to illustrate what he is saying. Keep the current shot when a new visual would only add motion. This takes precedence over any default visual-change cadence.
+- 2026-12-24 — Chapter cards show every item, with the current one highlighted and the rest gray. Never show a number by itself.
+- 2026-12-24 — On-screen labels are big and appear one at a time. When several compete, viewers miss them.
+- 2026-12-24 — Keep his face the same size, position and color across sessions. Zoom only on purpose. Charts go full screen while he explains them; personal and family parts stay on his face.
+- 2026-12-24 — For the next long-form, Will wants the script right before filming and few or no reshoots. Pass the script lock in script-my-video first. He likes personal stories: calm and plain, no written jokes.
+- 2026-12-24 — Read the brand kit before designing a thumbnail, and start from its current approved look so the cover matches the video. Composition, photos and proof stay free. Will asked for this after covers were built from older thumbnails without opening the kit.

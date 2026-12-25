@@ -12,7 +12,7 @@ The pipeline has two layers, and keeping them separate is what makes revisions c
 1. **The cut** (`scripts/cut.py`, FFmpeg): which takes, in what order, with dead air removed and color fixed. Output: `assets/cut.mp4` + `cuts.json`.
 2. **The dress** (HyperFrames composition): zooms, captions, cards, takeovers, timed to a transcript *of the cut*. Output: the rendered MP4.
 
-Re-cutting never breaks the dress as long as you re-sync (`scripts/sync_data.py`) and shift overlay times by the amount the cut moved.
+After a re-cut, re-sync (`scripts/sync_data.py`). Moving every overlay by one offset only works when the timing shift is uniform. Recheck changed lines and the next unchanged transition against the new cut.
 
 Read these as you reach each stage, not all up front:
 
@@ -87,6 +87,8 @@ Also scan the transcript for claims about companies, people, or public numbers (
 
 Plan overlays from the cut transcript's word times: each overlay lands on the word that motivates it (a "3 HOURS" timer starts on "three hours"; a stamp slams on "terrible"). See style.md for which beat gets which treatment and the layouts (camera, punch, card, split, takeover, meme).
 
+For narrated walkthroughs, add source filename, source time range, version and visible action to each proof beat. Scan all relevant recordings, including later additions. If the speaker reads a request or names a result, find that exact screen. Start just before the action and stay through its consequence. When no source matches, use the speaker or flag the missing evidence. Keep comparison footage clearly identified.
+
 **Show the beat plan and wait for a go.** One line per beat, in order: time, layout, what's on screen, and the words spoken there. For example:
 
 ```text
@@ -118,6 +120,8 @@ For Shorts, run the `roast-my-short` skill on `PROJECT_DIR` before the creator's
 ### 8. Take notes, revise, learn
 
 The user reviews and gives notes, often with timestamps. Apply them. For any note that reflects a *preference* rather than a one-off fix ("I don't use sound", "captions too big", "my handle is…"), add it to the skill (dated, one line, with a general why; per-video stats stay in the creator's private tracker, not this public skill): general lessons go in `references/lessons.md`; one creator's taste goes in their profile (the owner's is `references/brand-profile.md`). This feedback loop is the point of the skill: the same note should never be needed twice.
+
+For timestamped revisions, locate the original words or action before ripple edits move the clock. Track what changes and what stays. A request for a cleaner background can still require a link, heading or previous list items. Give those overlays their own start and end cues. Scrub just before, during and after the replacement, then play through the next transition at normal speed.
 
 ### 9. Render and verify
 
@@ -165,7 +169,8 @@ In the edit:
 - Every number and claim on screen comes from the footage, the creator's data, or a linked source.
 - Logos come from official files.
 - The creator approved the beat plan and every note since has been applied.
-- No clipped word or stray fragment at any cut (read the cut transcript once more).
+- Review the transcript for stray fragments. Listen across revised speech cuts and the last sentence in the exported file. If a word sounds clipped, compare the raw take and restore the missing consonant or breath. A transcript can supply a complete word from incomplete audio.
+- Check requested fixes in the delivery file at their revised times. Verify persistent elements across scene changes and their exit. Match freeze warnings to planned holds and check any moving inset separately. Report full-file scans and sampled listening or viewing separately.
 
 ## Things that went wrong before (and why the scripts exist)
 

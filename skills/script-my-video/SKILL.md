@@ -34,6 +34,7 @@ For help choosing what to make, start with [video-director's topic selection](..
 
 Ask 3–5 short questions, only what their notes, posts and tracker can't answer. Look at anything public yourself first (their site, dashboards, repos, past posts). Aim for:
 
+- **For long-form, one true moment per chapter:** what happened, what they felt, a small unflattering detail, what they think now. Ask for these first; they are the part an edit can't add later.
 - **The before:** a real moment the old way failed. What they tried, what went wrong.
 - **The proof moment:** one specific time the thing did something they wouldn't have caught or done.
 - **Their take:** an opinion they'd defend in the comments.
@@ -133,7 +134,7 @@ Re-read the viewer sentence against the title, opening and payoff beat. Confirm 
 
 For a Short, run the `roast-my-short` skill in hook-check mode on the shoot sheet (pass the creator's tracker so it scores against their real benchmarks) and fold its hook and length notes in. Then the creator approves or leaves notes. Then they film.
 
-For long-form, check the promised experience, opening, chapter progression, proof and payoff using [the long-form guide](references/youtube.md). Review each Short in a mixed shoot separately. Send long-form review requests to [video-director](../video-director/SKILL.md), rather than applying Shorts swipe metrics.
+For long-form, check the promised experience, opening, chapter progression, proof and payoff using [the long-form guide](references/youtube.md), then pass its [script lock](references/youtube.md#script-lock-before-filming-a-long-form) before calling the sheet ready to film. Tell the creator which checks passed and which still need them. Review each Short in a mixed shoot separately. Send long-form review requests to [video-director](../video-director/SKILL.md), rather than applying Shorts swipe metrics.
 
 When footage arrives, the edit follows the plan, and **what the creator actually said on camera wins over the plan's wording.**
 
