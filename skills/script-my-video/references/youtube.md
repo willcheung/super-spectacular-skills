@@ -35,6 +35,21 @@ Another strong shape, used only when the creator has a true story with real life
 
 Sarcasm and sincerity can coexist: keep the creator's humor in the asides, and let the turning points land straight.
 
+## Ideas from one-story talks (optional)
+
+Ideas borrowed from a creator who holds a long video with mostly one chair and one true story. None are requirements and they aren't part of the script lock. Offer the one or two that fit the creator's material; skip the rest.
+
+- **Argue with one real person.** Set the point up as a conversation that happened (a friend, a trainer, a kid) and come back to that person at the end. Get their okay when the story is private.
+- **Open on what bugs you.** A question the creator has honestly wrestled with can pull harder than a statistic. Giving the short answer early is fine when the interesting part is how they got there.
+- **Reuse one plain image.** One everyday comparison, brought back two or three times, can link chapters without a new graphic each time.
+- **Tell one regret.** A moment the creator got wrong, straight to camera with no graphics. It can earn the advice that follows.
+- **Say the viewer's objection in their words,** grant what's true in it, then answer.
+- **Plant a small detail early and pay it off last.** It has to be true and worth the wait.
+- **Leave the face alone.** Cut to proof where a viewer would doubt the claim, and let the story run where they wouldn't.
+- **Try one take per chapter** after a talk-through. Pauses and small stumbles can stay when they sound like the creator.
+
+Watch for: a long run of similar examples in the middle, and a title or cover that promises a different video. A calm talk also leans on trust, so a creator who is new to the viewer may need the stakes and a reason to listen sooner.
+
 ## Plan extras
 
 - **Research notes:** what you read and what it changed, separate from the sources table.
