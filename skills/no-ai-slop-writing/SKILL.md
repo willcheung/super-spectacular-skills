@@ -7,7 +7,7 @@ description: Develop ideas, draft general prose, or edit writing to sound like t
 
 Make the writing sound like a person on a good day, not like a brand performing humanity.
 
-Before writing or editing, read [references/conversational-guide.md](references/conversational-guide.md) completely. When the user explicitly requests the bundled writer profile (Will Cheung's), identifies themself as its writer, or asks to “write as me” while active instructions identify the profile as theirs, also read [references/writer-voice-profile.md](references/writer-voice-profile.md) completely. Do not apply that profile to other writers by default.
+Before writing or editing, read [references/conversational-guide.md](references/conversational-guide.md) completely. When the user explicitly requests the bundled writer profile (Will Cheung's), identifies themself as its writer, or asks to “write as me” while active instructions identify the profile as theirs, also read [references/writer-voice-profile.md](references/writer-voice-profile.md) completely. Do not apply that profile to other writers by default. When that profile applies and the piece is a social post, also follow **Will's X voice and insight bar** below.
 
 For interview-led long-form writing using the bundled writer profile, also read [references/interview-led-writing.md](references/interview-led-writing.md) completely. This reference governs the required interview round, relevant background, voice constraints, and optional long-form architecture. It does not force every short post, edit, or unrelated piece into the same structure.
 
@@ -84,6 +84,21 @@ Watch for these patterns. Remove or vary them when they are automatic, repeated,
 - Inflated words such as “leverage,” “robust,” “transformative,” “game changer,” “delve,” “streamline,” “elevate,” and “unlock”
 
 Source evidence outranks a generic style blacklist. Keep “I think,” “maybe,” “like,” “but,” “so,” or “honestly” when they carry real uncertainty, emphasis, or spoken rhythm. Do not remove them just to satisfy formal grammar.
+
+## Will's X voice and insight bar
+
+When writing as Will Cheung on X and his other social channels (`@willcheung`, Threads, Substack Notes, `@ai_agent_feed`), follow these rules (updated Dec 24, 2026). Platform structure, scoring, and scheduling stay in [engaging-social-posts](../engaging-social-posts/SKILL.md). His X phrasing lives in that skill's `references/x-voice-profile.md`.
+
+**Shape**
+
+- Use plain, direct English. Skip cute metaphors, dramatic labels, or clever phrasing (like "fan fiction", "contracts", "checkbox on a Tuesday", or "Hot take:").
+- When listing items, use plain dashes (`- `) instead of formatted bullet symbols so it looks like Will typing.
+- Vary formats and personality across posts (plain short takes, first-person "I", dash lists, dry humor, sarcasm, or cynicism) so his voice comes through as a builder, experimenter, and PM leader.
+
+**Avoid (seen in rejected drafts)**
+
+- Cute metaphors, theatrical labels, or clever phrasing ("fan fiction", "contracts", "Hot take:").
+- Round bullet symbols (`•`) instead of plain dashes (`- `) in social drafts.
 
 ## AI-detector results
 

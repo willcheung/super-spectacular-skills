@@ -187,3 +187,5 @@ Options to reach for, not a template. Will rewrote a drafted LinkedIn post himse
 - **Blunt, absolute takes** ("AI is eating …"); numbers still stay exact and sourced.
 - **Self-aware jokes tend to work better aimed at the platform than at the post itself.**
 - **Lean short.** A draft that explains the whole idea leaves less reason to click.
+
+**2026-12-24 · Social drafts.** For X, Threads, Substack Notes, and `@ai_agent_feed`: use plain, direct English; skip cute metaphors, theatrical labels, and clever phrasing ("fan fiction", "contracts", "Hot take:"); list items with plain dashes (`- `) rather than round bullets (`•`); vary formats so the voice reads as a builder, experimenter, and PM leader. Matching rules are in SKILL.md under Will's X voice and insight bar.
