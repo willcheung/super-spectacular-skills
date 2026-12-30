@@ -20,6 +20,18 @@ A collection of portable [Agent Skills](https://agentskills.io) for writing, vid
 | [engaging-social-posts](skills/engaging-social-posts/) | Draft, score, and iterate Threads, X, and Substack Notes from a build, essay, or video, in the writer's real voice. Mix text with screenshots and clips, run a test-then-repost loop, and follow the Buffer scheduling notes for approved drafts. Ships with Will's X voice profile. |
 | [customer-discovery-research](skills/customer-discovery-research/) | Find firsthand accounts, existing workarounds, help conversations, and up to ten evidence-backed interview targets. End with one decision and a test that could change it. |
 
+## Codex Cloud setup
+
+In each environment's Bash install script, keep project setup and replace any previous shared skills installer with this line.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/willcheung/super-spectacular-skills/main/cloud.sh -o "$HOME/.will-cloud.sh" && bash "$HOME/.will-cloud.sh"
+```
+
+This runs the current installer from this public repository. Only use it if you trust the maintainers of main. Setup needs Git, curl, tar, sha256sum, Python 3, npm and network access to GitHub downloads and npm. It installs skills in the setup user's `~/.agents/skills`. It does not edit application repositories or install Chromium, the optional gstack security helper or the HyperFrames renderer.
+
+Rerun setup and save the environment after publishing a new `skills/<name>/SKILL.md`. Start a fresh chat in that environment and check for `video-director`, `gstack-review`, `copywriting` and `hyperframes`. Third-party versions are pinned in `cloud.sh`. Update their versions and checksums there. Keep private instructions and credentials out of this repository.
+
 ## Install
 
 Clone once, then link the skills you want into your agent's skills directory. The loops below assume the clone lives at `~/super-spectacular-skills`; change the path if you clone elsewhere. If a same-named real directory already exists, compare its contents, preserve unique changes and move it to a backup outside the skill-discovery directories before linking. Otherwise `ln` can put a link inside the old directory.
