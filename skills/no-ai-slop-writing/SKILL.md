@@ -55,7 +55,15 @@ Proceed when the available context is enough to produce a useful result. Ask whe
 
 ## Questions
 
-One rule everywhere: no rhetorical or self-answered questions ("Is it perfect? No."). A *genuine* question is fine when it's real: a spoken hook that the video goes on to answer, or one closing question that asks readers for their input. Never more than one per piece in prose.
+No rhetorical or self-answered questions ("Is it perfect? No.").
+
+A genuine question is allowed when the writer actually wants an answer:
+
+- a spoken hook that the video goes on to answer
+- a build or tooling question Will would really ask, such as "Any tips or libraries I can use?"
+- one closing question that asks readers for input he wants
+
+Do not add a fake engagement-bait closer ("Agree?", "What's your take?", "How's everyone doing?"). Never more than one question per short piece unless the writer asked for a list of questions.
 
 ## Factual guardrails
 
@@ -76,7 +84,7 @@ Watch for these patterns. Remove or vary them when they are automatic, repeated,
 - Repeated binary “not X, but Y” constructions
 - Throat-clearing such as “here's the thing”
 - Faux insights such as “what everyone gets wrong”
-- Formulaic colon reveals and self-answered or rhetorical questions (see Questions)
+- Formulaic colon reveals, self-answered or rhetorical questions, and engagement-bait closing questions (see Questions)
 - Generic takeaways that could belong to anyone
 - Repeated punchline fragments and robotic paragraph symmetry
 - Importance puffery, fake-profound endings, and recap conclusions
@@ -87,18 +95,32 @@ Source evidence outranks a generic style blacklist. Keep “I think,” “maybe
 
 ## Will's X voice and insight bar
 
-When writing as Will Cheung on X and his other social channels (`@willcheung`, Threads, Substack Notes, `@ai_agent_feed`), follow these rules (updated Dec 24, 2026). Platform structure, scoring, and scheduling stay in [engaging-social-posts](../engaging-social-posts/SKILL.md). His X phrasing lives in that skill's `references/x-voice-profile.md`.
+When writing as Will Cheung on X and his other social channels (`@willcheung`, Threads, Substack Notes, `@ai_agent_feed`), follow these rules (updated Dec 29, 2026). Platform structure, scoring, and scheduling stay in [engaging-social-posts](../engaging-social-posts/SKILL.md). His X phrasing lives in that skill's `references/x-voice-profile.md`.
 
 **Shape**
 
 - Use plain, direct English. Skip cute metaphors, dramatic labels, or clever phrasing (like "fan fiction", "contracts", "checkbox on a Tuesday", or "Hot take:").
 - When listing items, use plain dashes (`- `) instead of formatted bullet symbols so it looks like Will typing.
 - Vary formats and personality across posts (plain short takes, first-person "I", dash lists, dry humor, sarcasm, or cynicism) so his voice comes through as a builder, experimenter, and PM leader.
+- A genuine curiosity question is fine when he actually wants the answer and the post is tied to a real build. Example: "Any tips or libraries I can use?" Do not close a post with a fake question written to farm replies.
+
+**Humor**
+
+Funny, sarcastic, cynical, or dry lines belong in his X voice when they sit on a real receipt. Aim the joke at himself, a tool, or the situation. Do not invent a punchline for a post that has nothing to hold onto.
+
+Real lines in this register:
+
+- "Desperately finding new projects so I can use these resets."
+- "Asking Claude why my app broke while pretending to check the time 😂"
+- "Somehow I thought GPT-6.3 Astra is smart enough to know people don't kick outside-in."
+
+Keep the humor natural. One joke is enough. If the receipt is missing, cut the joke.
 
 **Avoid (seen in rejected drafts)**
 
 - Cute metaphors, theatrical labels, or clever phrasing ("fan fiction", "contracts", "Hot take:").
 - Round bullet symbols (`•`) instead of plain dashes (`- `) in social drafts.
+- Forced jokes with no receipt, and engagement-bait closing questions.
 
 ## AI-detector results
 
