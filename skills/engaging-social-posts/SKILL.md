@@ -24,7 +24,7 @@ Use the relevant sibling guidance when available:
 | `roast-my-short` | Only when a winning post is being turned into a Short, in hook-check mode. Not for scoring text posts. |
 | `video-director` | Only when packaging a Shorts or YouTube idea that came from a winning post. |
 | `remember-my-research` | Optional, after a measurement window, to log what was tested and what the numbers actually showed, with sources and dates. |
-| `stock-thesis-to-ink` | Only if the source material is investment research being turned into a public post. Still apply the employer-safe and no-invented-metrics rules below. |
+| `stock-thesis-to-ink` | Only if the source material is investment research being turned into a public post. The optional [research-to-publication guide](../stock-thesis-to-ink/references/research-to-publication.md) shows how to write standalone short and long X posts from the same finding. Use the supplied research as the factual basis and apply the employer-safe and no-invented-metrics rules below. |
 
 `make-my-video-awesome` and `when-can-i-retire` are out of scope.
 
