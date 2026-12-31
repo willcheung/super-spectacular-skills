@@ -37,6 +37,7 @@ Use the relevant sibling guidance when available:
 - No engagement bait. Do not write "comment YES," "like if you agree," rage bait, or empty "how's everyone doing?" prompts.
 - No spammy reply-grinding. Do not instruct a campaign of thin replies under other accounts to farm distribution. Substantive, judgment-led replies and quote-posts in Will's lanes are part of the growth loop; see **X-first growth and content-source strategy**.
 - Never auto-post. Return drafts for approval and schedule or publish only what was approved.
+- Run the **Random Stranger Care Test** on every draft before presenting it or scheduling it in Buffer. Cut or rewrite any draft that fails.
 - Do not invent facts, results, or metrics. Flag any claim the source material does not support. Do not fabricate benchmark numbers to justify a line.
 
 ## Write in the writer's real voice
@@ -144,10 +145,10 @@ Do not treat a separate 8+2 Threads/Notes custom batch as the default. After the
 
 ## Make it useful, not generic
 
-Every post must leave the reader with something they can use or check. Opinion-only and "here's my take" posts fail this bar.
+Every post must pass the Random Stranger Care Test. A generic "here's my take" still fails. A sharp, specific opinion, an immediately useful takeaway, a relatable joke, or a short reaction comment can pass.
 
-- **Give one usable thing:** a prompt they can copy, a workflow step, a setting, a before/after, a time or cost comparison from the source, a "what I'd do instead", or a 3-item checklist.
-- **Show the receipt visually, but mix it up.** Most feed posts get a real asset when one helps. Leave about a quarter to a third of a batch text-only, so the batch has a mix and media can be tested against plain text. A text-only post still needs a usable takeaway. Assets:
+- **Give one usable thing** when the post is a takeaway: a prompt they can copy, a workflow step, a setting, a before/after, a time or cost comparison from the source, a "what I'd do instead", or a 3-item checklist.
+- **Show the receipt visually, but mix it up.** Most feed posts get a real asset when one helps. Leave about a quarter to a third of a batch text-only, so the batch has a mix and media can be tested against plain text. A text-only post still needs to pass the Random Stranger Care Test. Assets:
   - A screenshot of the exact passage, diagram, code or prompt from the creator's own post, cropped to the relevant section.
   - A screenshot of a live app, public dashboard, or Monologue feed from the source library above.
   - A screenshot of a news outlet article or an official announcement for news-hook posts, with the outlet credited in the text.
@@ -168,12 +169,32 @@ Write the post, then check:
 6. **Links stay out of the body** when the goal is feed engagement. Put the canonical URL in a reply after publishing, or in the profile, unless the writer explicitly wants the post to send traffic. Never invent a click figure to justify a link.
 7. **No bait CTA.** Do not ask people to perform an engagement. A genuine curiosity question is optional, and only one, and only when the writer actually wants the answer. Ending on a verdict is often stronger.
 8. **Length.** Stay under the platform cap (500 on Threads; 280 on X unless longer posts are available). Cut until a busy person can finish it.
+9. **Random Stranger Care Test.** Read the draft as a random stranger scrolling their feed who does not know Will, and ask "Do I actually care?" The post must land in at least one of the four value buckets in the section below. Recaps of older blog posts, feature summaries with no "why should I care?", and insider-only updates fail.
 
 Anecdotal, consistent with the skills above: strong builder posts lead with a specific result or reversal from their own work, then the judgment. They do not open on a generic industry lesson.
 
+## Random Stranger Care Test (mandatory gate before presenting drafts or scheduling in Buffer)
+
+Run this on every draft before showing it to Will or queuing it in Buffer. Read the post as a random stranger scrolling their feed who does not know Will, and ask: **Do I actually care?**
+
+A post passes only if it clearly lands in at least one of Will's four proven value buckets, learned from his YouTube and X:
+
+1. **A real opinion.** A sharp, specific PM or builder take people want to agree or argue with.
+2. **Immediately useful takeaway.** Something a stranger can drop into their own bot, copy and paste into their AI (an open-source skill, prompt, or workflow), or use to improve their own game dev or building right away.
+3. **Funny or sarcastic and relatable.** A deadpan, everyday builder or AI moment people immediately recognize ("oh yeah, me too").
+4. **Short, punchy reaction comment.** A tight one- or two-liner people naturally want to reply to or quote.
+
+Automatic fails. Cut or rewrite before showing Will or queuing in Buffer:
+
+- Generic recaps of older blog posts
+- Feature summaries with no "why should I care?" for the reader
+- Insider-only updates that require knowing Will's projects already
+
+If a draft fails, rewrite it into one of the four buckets or drop it. Do not present a failing draft as ready, and do not schedule it in Buffer.
+
 ## Pre-publish scoring rubric
 
-Score each draft 1–5 on the following. Do not publish or schedule on this rubric alone; present the scores with the drafts and wait for approval. Hold or rewrite any draft that scores 1 on Truth, Safety, or Bait, or 2 or less on Hook, Finish, or Useful.
+Score each draft 1–5 on the following, after it has passed the Random Stranger Care Test. Do not publish or schedule on this rubric alone; present the scores with the drafts and wait for approval. Hold or rewrite any draft that fails the care test, scores 1 on Truth, Safety, or Bait, or 2 or less on Hook, Finish, or Useful.
 
 | Dimension | 5 looks like | 1 looks like |
 |---|---|---|
@@ -185,7 +206,7 @@ Score each draft 1–5 on the following. Do not publish or schedule on this rubr
 | Safety | Employer-safe; public screenshots left clear; only sensitive trading numbers blurred | Internal, customer, or precise private financial details in the clear |
 | Bait | Invitation is real, or there is none | Engagement-bait, rage bait, a fake closing question, or a reply-grind hook |
 | Fit | Length and media fit the target platform; no hashtags | Over the cap, a link-only body, a hashtag, or a verbatim cross-post that ignores channel limits |
-| Useful | Reader gets a usable prompt, step, comparison, or checklist (with a real visual where it helps) | Opinion only, generic lesson |
+| Useful | Reader gets a real opinion, a usable takeaway, a relatable joke, or a short reaction they want to answer (with a real visual where it helps) | Generic recap, feature dump, or insider update with no reason to care |
 
 Add a one-line diagnosis and, if needed, a tighter first-line alternative. Do not "improve" a hook by inventing a sharper fact.
 
@@ -216,6 +237,7 @@ Reply substantively to real comments on the creator's own posts. Buffer found po
 
 ## Scheduling with Buffer (when it's the scheduler)
 
+- Do not schedule a post that has not passed the Random Stranger Care Test. Run the test again on the exact text that will go out.
 - Schedule only approved posts, at custom times. Never use share now or next-slot modes.
 - The Buffer API takes media only as public HTTPS URLs. It has no local upload, and Drive share links fail. To attach local screenshots or clips, save the posts as drafts through the API (text, no time, no hashtags), then attach the media and set the time in Buffer's web composer. That way nothing goes out without its visual.
 - In the composer, open the dropdown on "Next Available", choose "Set Date and Time", and then click Schedule Post. Otherwise Buffer drops the post into the next queue slot and ignores the time you picked.
@@ -246,6 +268,7 @@ This skill learns from results. After each measurement window:
 - 2026-12-07: X → originals with no receipt got almost no reach and no bookmarks, while short replies with a direct judgment on a debated topic reached far more people → turn a judgment that travels in replies into an original with a receipt. Tentative. The Dec 29 X-first batch rule supersedes the old "adapt Threads winners for X" path.
 - 2026-12-16: Writer: no hashtags on X, Threads, or Substack Notes. A single Threads topic tag is out.
 - 2026-12-29: X baseline at 320 followers → standalone originals (median 70 impressions) are not the reach source; substantive replies and quote-posts under larger accounts are. Default batch is now X-first (4–5 X posts, top 3–4 to Threads, 2 to Notes) through the Jan 19, 2027 checkpoint. Writer-stated plus live X pull.
+- 2026-12-31: Writer: people care about a real opinion, a useful takeaway they can copy into a bot or AI, a funny or sarcastic moment they relate to, or a short comment they want to react to. Test every draft as a random stranger before presenting or scheduling in Buffer. Writer-stated; no metrics yet.
 
 ## Sources to re-check when this ages
 
